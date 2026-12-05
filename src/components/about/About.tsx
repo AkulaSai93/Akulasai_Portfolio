@@ -105,15 +105,15 @@ function PinnedStatement() {
 
   let idx = 0;
   return (
-    <div ref={wrap} className={reduce ? "" : "relative h-[260vh]"}>
+    <div ref={wrap} className={reduce ? "" : "relative h-[170vh] sm:h-[260vh]"}>
       <div
-        className={`flex flex-col items-center justify-center px-4 sm:px-6 ${reduce ? "py-28" : "sticky top-0 h-dvh"}`}
+        className={`flex flex-col items-center justify-center px-3 sm:px-6 ${reduce ? "py-28" : "sticky top-0 h-dvh"}`}
       >
         <h2 id="about-title" className="text-center text-sm font-medium tracking-[0.08em] text-ink uppercase sm:text-lg">
           Hello, I&rsquo;m Sai
         </h2>
-        <div className="relative mx-auto mt-6 max-w-[1240px] sm:mt-10">
-        <p className="mx-auto max-w-[1240px] text-center text-[clamp(1.55rem,min(4.9vw,7.4vh),4.5rem)] leading-[1.06] font-bold tracking-[-0.02em]">
+        <div className="relative mx-auto mt-5 max-w-[1240px] sm:mt-10">
+        <p className="mx-auto max-w-[1240px] text-center text-[min(8.4vw,4.3dvh)] leading-[1.04] sm:text-[clamp(1.55rem,min(4.9vw,7.4vh),4.5rem)] sm:leading-[1.06] font-bold tracking-[-0.02em]">
           {reduce ? (
             words.map((word, w) => (
               <Fragment key={w}>
@@ -155,7 +155,7 @@ function PinnedStatement() {
 /** Company logo tile (wide, to fit wordmarks); shows the first letter if the file is missing. */
 function CompanyLogo({ src, company, bg }: { src: string; company: string; bg: string }) {
   const [failed, setFailed] = useState(false);
-  const box = "grid h-16 w-[132px] shrink-0 place-items-center overflow-hidden rounded-md border-2 border-ink sm:h-20 sm:w-44";
+  const box = "grid h-12 w-24 shrink-0 place-items-center overflow-hidden rounded-md border-2 border-ink sm:h-20 sm:w-44";
   if (failed) {
     return (
       <span className={`${box} bg-ink font-sans text-2xl font-bold text-paper uppercase sm:text-3xl`} aria-hidden>
@@ -203,13 +203,13 @@ export default function About() {
               <div className="flex items-center gap-4 sm:gap-6">
                 <CompanyLogo src={job.logo} company={job.company} bg={job.logoBg} />
                 <div className="min-w-0">
-                <p className="font-sans text-[clamp(1.2rem,2.1vw,1.9rem)] leading-[1.1] font-bold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent">
+                <p className="font-sans text-[clamp(1.05rem,2.1vw,1.9rem)] leading-[1.1] font-bold tracking-[-0.02em] text-ink transition-colors duration-300 group-hover:text-accent">
                   {job.company}
                 </p>
-                <p className="mt-2 text-base text-ink/70 sm:text-lg">{job.role}</p>
+                <p className="mt-1 text-sm text-ink/70 sm:mt-2 sm:text-lg">{job.role}</p>
                 </div>
               </div>
-              <div className="flex items-center gap-3 sm:justify-end">
+              <div className="flex items-center gap-3 pl-28 sm:justify-end sm:pl-0">
                 {job.current && (
                   <span className="rounded-full bg-accent px-3 py-1 text-xs leading-tight font-semibold tracking-wider text-paper uppercase">
                     Now

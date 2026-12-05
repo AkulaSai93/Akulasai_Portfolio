@@ -30,9 +30,14 @@ export default function HeroLine({ sectionRef }: { sectionRef: RefObject<HTMLEle
   // y positions as a share of the hero height; the mascot sits roughly 0.33–0.8
   const d = mobile
     ? [
-        `M -20 ${h * 0.74}`,
-        `C ${w * 0.25} ${h * 0.74}, ${w * 0.3} ${h * 0.58}, ${w * 0.5} ${h * 0.6}`,
-        `C ${w * 0.7} ${h * 0.62}, ${w * 0.78} ${h * 0.5}, ${w + 20} ${h * 0.46}`,
+        // same route as desktop: in low from the left, behind the mascot,
+        // one small loop in the right-hand gap (kept inside the screen), then out
+        `M -20 ${h * 0.8}`,
+        `C ${w * 0.18} ${h * 0.8}, ${w * 0.28} ${h * 0.64}, ${w * 0.48} ${h * 0.65}`,
+        `C ${w * 0.66} ${h * 0.66}, ${w * 0.76} ${h * 0.66}, ${w * 0.84} ${h * 0.6}`,
+        `C ${w * 0.92} ${h * 0.55}, ${w * 0.92} ${h * 0.48}, ${w * 0.86} ${h * 0.47}`,
+        `C ${w * 0.79} ${h * 0.46}, ${w * 0.76} ${h * 0.53}, ${w * 0.82} ${h * 0.56}`,
+        `C ${w * 0.88} ${h * 0.59}, ${w * 0.95} ${h * 0.52}, ${w + 20} ${h * 0.44}`,
       ].join(" ")
     : [
         `M -20 ${h * 0.8}`,

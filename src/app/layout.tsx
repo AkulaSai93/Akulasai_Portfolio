@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Archivo, DM_Sans } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import SmoothScroll from "@/components/SmoothScroll";
 
 // Archivo at its narrowest width + Black weight: closest free match to MD Nichrome.
 const archivo = Archivo({
@@ -25,7 +27,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${archivo.variable} ${dmSans.variable} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }

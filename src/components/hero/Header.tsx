@@ -2,8 +2,8 @@ import Link from "next/link";
 
 export default function Header() {
   return (
-    <header className="relative z-30 grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 pt-4 sm:px-6 sm:pt-5">
-      <span aria-hidden />
+    <header className="relative z-30 grid grid-cols-[1fr_auto] items-center gap-4 sm:grid-cols-[1fr_auto_1fr] px-4 pt-4 sm:px-6 sm:pt-5">
+      <span aria-hidden className="hidden sm:block" />
 
       <Link
         href="/"

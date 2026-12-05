@@ -14,12 +14,66 @@ import { motion, useInView, useReducedMotion, type Transition } from "motion/rea
  * Until it exists, the mascot is shown in its place.
  */
 
-const PHOTO = "/about-photo.png";
+const PHOTO = "/about-mascot-figma.png"; // mascot on the bean bag (from Figma, node 241:3845)
 const FALLBACK = "/mascot.png";
 
 const spring: Transition = { type: "spring", stiffness: 260, damping: 15 };
 
 /** Spiky starburst sticker with a word in the middle. */
+/** Figma mark (official five-shape logo) */
+function FigmaMark({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 38 57" className={className} aria-hidden>
+      <path d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" fill="#1ABCFE" />
+      <path d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" fill="#0ACF83" />
+      <path d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" fill="#FF7262" />
+      <path d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" fill="#F24E1E" />
+      <path d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" fill="#A259FF" />
+    </svg>
+  );
+}
+
+/** Claude's pixel bot (the Claude Code mascot): chunky body, square eyes, side arms, four legs */
+function ClaudeBot({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 14 8" className={className} shapeRendering="crispEdges" aria-hidden>
+      {/* body */}
+      <rect x="2" y="0" width="10" height="6" fill="#D97757" />
+      {/* arms */}
+      <rect x="0" y="3" width="2" height="1" fill="#D97757" />
+      <rect x="12" y="3" width="2" height="1" fill="#D97757" />
+      {/* legs */}
+      {[3, 5, 8, 10].map((x) => (
+        <rect key={x} x={x} y="6" width="1" height="2" fill="#D97757" />
+      ))}
+      {/* eyes */}
+      <rect x="4" y="1" width="1" height="2" fill="#141414" />
+      <rect x="9" y="1" width="1" height="2" fill="#141414" />
+    </svg>
+  );
+}
+
+/** a tool icon on its own: pops in, then floats gently */
+function ToolIcon({ label, children, className, rotate, delay }: { label: string; children: React.ReactNode; className: string; rotate: number; delay: number }) {
+  const reduce = useReducedMotion();
+  return (
+    <motion.div
+      role="img"
+      aria-label={label}
+      className={`absolute z-20 ${className}`}
+      initial={{ scale: 0, rotate: rotate - 20 }}
+      whileInView={{ scale: 1, rotate }}
+      viewport={{ once: true }}
+      transition={{ type: "spring", stiffness: 260, damping: 14, delay }}
+    >
+      <motion.div animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 3.6, repeat: Infinity, ease: "easeInOut", delay: delay + 0.6 }}>
+        {children}
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/** tilted pill sticker with a thick white edge, like a laptop sticker */
 function Burst({
   label,
   fill,
@@ -27,7 +81,6 @@ function Burst({
   className,
   rotate,
   delay,
-  points = 12,
 }: {
   label: string;
   fill: string;
@@ -35,18 +88,8 @@ function Burst({
   className: string;
   rotate: number;
   delay: number;
-  points?: number;
 }) {
   const reduce = useReducedMotion();
-  const cx = 110;
-  const cy = 60;
-  const pts: string[] = [];
-  for (let i = 0; i < points * 2; i++) {
-    const a = (i / (points * 2)) * Math.PI * 2;
-    const rx = i % 2 === 0 ? 104 : 80;
-    const ry = i % 2 === 0 ? 56 : 40;
-    pts.push(`${(cx + Math.cos(a) * rx).toFixed(1)},${(cy + Math.sin(a) * ry).toFixed(1)}`);
-  }
   return (
     <motion.div
       className={`absolute z-20 ${className}`}
@@ -59,21 +102,12 @@ function Burst({
         animate={reduce ? undefined : { rotate: [0, -3, 0, 3, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
       >
-        <svg viewBox="0 0 220 120" className="w-[clamp(96px,13vw,190px)] drop-shadow-[0_6px_10px_rgba(20,20,20,0.18)]" aria-hidden>
-          <polygon points={pts.join(" ")} fill={fill} stroke="#ffffff" strokeWidth={5} strokeLinejoin="round" />
-          <text
-            x={cx}
-            y={cy + 2}
-            textAnchor="middle"
-            dominantBaseline="central"
-            fontSize={Math.min(34, 280 / label.length)}
-            fontWeight={700}
-            fill={text}
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            {label}
-          </text>
-        </svg>
+        <span
+          className="inline-block rounded-full border-[3px] border-white px-[clamp(14px,1.5vw,22px)] py-[clamp(7px,0.75vw,11px)] text-[clamp(14px,1.45vw,21px)] leading-none font-bold tracking-[-0.01em] whitespace-nowrap shadow-[0_10px_22px_-10px_rgba(20,20,20,0.45)]"
+          style={{ background: fill, color: text }}
+        >
+          {label}
+        </span>
       </motion.div>
     </motion.div>
   );
@@ -142,7 +176,7 @@ function Laurel({ flip = false }: { flip?: boolean }) {
   return (
     <svg
       viewBox="0 0 84 132"
-      className={`h-[76px] w-[48px] shrink-0 text-accent sm:h-24 sm:w-[61px] ${flip ? "-scale-x-100" : ""}`}
+      className={`h-[60px] w-[38px] shrink-0 text-accent sm:h-24 sm:w-[61px] ${flip ? "-scale-x-100" : ""}`}
       aria-hidden
     >
       <path d={STEM_D} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" />
@@ -353,10 +387,10 @@ export default function PhotoFeature() {
           <Image
             src={src}
             alt="Akula Sai"
-            width={800}
-            height={1000}
+            width={2398}
+            height={2624}
             onError={() => setSrc(FALLBACK)}
-            className="h-full w-auto object-contain [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
+            className="h-full w-auto object-contain [mask-image:linear-gradient(to_bottom,#000_90%,transparent)]"
           />
         </motion.div>
 
@@ -385,20 +419,28 @@ export default function PhotoFeature() {
         </motion.div>
 
         {/* stickers */}
-        <Burst label="Design" fill="#ffffff" text="var(--color-accent)" className="top-[46%] left-[calc(50%-clamp(150px,19vw,290px))]" rotate={-12} delay={0.4} />
-        <Burst label="Creativity" fill="var(--color-ink)" text="#ffffff" className="top-[38%] left-[calc(50%+clamp(30px,5vw,80px))]" rotate={10} delay={0.55} />
-        <Burst label="Research" fill="#ffd84d" text="var(--color-ink)" className="top-[60%] left-[calc(50%-clamp(40px,4vw,70px))]" rotate={6} delay={0.7} points={10} />
+        <Burst label="Vibe Coder" fill="var(--color-ink)" text="#ffffff" className="top-[24%] left-[calc(50%+clamp(70px,11vw,170px))]" rotate={10} delay={0.55} />
+        <Burst label="Pixel Perfect" fill="#ffffff" text="var(--color-accent)" className="top-[50%] left-[calc(50%-clamp(175px,24vw,360px))]" rotate={-12} delay={0.4} />
+        <Burst label="UX Obsessed" fill="#ffd84d" text="var(--color-ink)" className="top-[64%] right-[10px] sm:right-auto sm:left-[calc(50%+clamp(95px,14vw,215px))]" rotate={6} delay={0.7} />
+        <Burst label="AI Native" fill="var(--color-accent)" text="#ffffff" className="top-[72%] left-[max(10px,calc(50%-clamp(185px,26vw,400px)))]" rotate={8} delay={0.85} />
+        {/* tools I design with */}
+        <ToolIcon label="Figma" className="top-[8%] left-[calc(50%-clamp(150px,20vw,300px))]" rotate={-10} delay={0.85}>
+          <FigmaMark className="h-14 w-auto sm:h-20" />
+        </ToolIcon>
+        <ToolIcon label="Claude" className="top-[12%] left-[calc(50%+100px)] sm:top-[3%] sm:left-[calc(50%+clamp(110px,15vw,230px))]" rotate={6} delay={1}>
+          <ClaudeBot className="h-auto w-[72px] sm:w-[104px]" />
+        </ToolIcon>
 
         {/* stacked notifications: click to bring the next card to the front */}
         <NotificationStack />
       </div>
 
       {/* caption */}
-      <div className="relative mx-auto mt-16 flex max-w-xl items-center justify-center gap-3 sm:mt-20 sm:gap-5">
+      <div className="relative mx-auto mt-16 flex max-w-xl items-center justify-center gap-2 sm:mt-20 sm:gap-5">
         <Laurel />
-        <p className="text-center font-sans text-xl leading-snug font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+        <p className="text-center font-sans text-[17px] leading-snug font-bold tracking-[-0.02em] text-balance text-ink sm:text-2xl">
           Designs your users will love,
-          <br />
+          <br className="hidden sm:block" />{" "}
           and your team can actually ship
         </p>
         {/* right laurel carries the arrow up to the notifications */}

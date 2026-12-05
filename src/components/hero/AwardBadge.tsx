@@ -38,11 +38,13 @@ export default function AwardChip({
   className = "",
   rotate = -4,
   delay = 1.1,
+  popupClass = "left-0",
 }: {
   award: Award;
   className?: string;
   rotate?: number;
   delay?: number;
+  popupClass?: string; // which edge the details card lines up with
 }) {
   const [open, setOpen] = useState(false);
 
@@ -74,7 +76,7 @@ export default function AwardChip({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.97 }}
             transition={{ duration: 0.16 }}
-            className="absolute top-full left-0 mt-2 flex w-max max-w-[min(78vw,300px)] items-center gap-3 rounded-2xl border-2 border-ink bg-white px-3.5 py-3 shadow-[4px_4px_0_var(--color-ink)]"
+            className={`absolute top-full mt-2 flex ${popupClass} w-max max-w-[min(78vw,300px)] items-center gap-3 rounded-2xl border-2 border-ink bg-white px-3.5 py-3 shadow-[4px_4px_0_var(--color-ink)]`}
             role="status"
           >
             <span className={`grid size-10 shrink-0 place-items-center rounded-full font-display text-sm uppercase ${award.medal}`}>

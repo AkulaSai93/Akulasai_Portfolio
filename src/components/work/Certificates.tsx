@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import SplitHeading from "@/components/SplitHeading";
 import { motion, useReducedMotion } from "motion/react";
 
 /*
@@ -73,8 +74,8 @@ function CertCard({ cert, index }: { cert: Cert; index: number }) {
       transition={{ duration: 0.8, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
     >
       <div
-        className={`relative aspect-[10/7] overflow-hidden rounded-md shadow-[0_20px_40px_rgba(20,20,20,0.12)] transition-transform duration-500 ease-out group-hover:rotate-0 group-hover:scale-[1.02] ${failed ? cert.tone : "bg-white"}`}
-        style={{ rotate: `${cert.tilt}deg` }}
+        className={`relative aspect-[10/7] overflow-hidden rounded-md shadow-[0_20px_40px_rgba(20,20,20,0.12)] transition-[rotate,scale] duration-500 ease-out lg:rotate-(--tilt) lg:group-hover:rotate-0 group-hover:scale-[1.02] ${failed ? cert.tone : "bg-white"}`}
+        style={{ "--tilt": `${cert.tilt}deg` } as React.CSSProperties}
       >
         {!failed ? (
           <Image
@@ -112,19 +113,14 @@ function CertCard({ cert, index }: { cert: Cert; index: number }) {
 }
 
 export default function Certificates() {
-  const reduce = useReducedMotion();
   return (
     <section id="certificates" aria-labelledby="certs-title" className="relative bg-paper px-4 pt-8 pb-24 sm:px-6 sm:pb-32">
-      <motion.h2
+      <SplitHeading
         id="certs-title"
         className="text-center font-sans text-[clamp(1.6rem,8.4vw,6rem)] leading-[0.95] font-bold tracking-[-0.035em] whitespace-nowrap text-ink uppercase"
-        initial={reduce ? false : { y: 40, opacity: 0 }}
-        whileInView={{ y: 0, opacity: 1 }}
-        viewport={{ once: true, margin: "-10% 0px" }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
       >
         Proof on paper
-      </motion.h2>
+      </SplitHeading>
 
       <div className="mx-auto mt-12 grid max-w-2xl grid-cols-1 gap-12 sm:mt-16 lg:max-w-7xl lg:grid-cols-3 lg:gap-10">
         {certs.map((c, i) => (
