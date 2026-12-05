@@ -1,0 +1,412 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion, type Transition } from "motion/react";
+
+/*
+ * Photo feature for the About section:
+ * your cut-out photo in the middle, a curved glowing band behind it,
+ * a name tag with a cursor, spiky stickers, stacked notification cards
+ * and a small caption with laurels.
+ *
+ * Drop your cut-out photo (transparent background) at /public/about-photo.png.
+ * Until it exists, the mascot is shown in its place.
+ */
+
+const PHOTO = "/about-photo.png";
+const FALLBACK = "/mascot.png";
+
+const spring: Transition = { type: "spring", stiffness: 260, damping: 15 };
+
+/** Spiky starburst sticker with a word in the middle. */
+function Burst({
+  label,
+  fill,
+  text,
+  className,
+  rotate,
+  delay,
+  points = 12,
+}: {
+  label: string;
+  fill: string;
+  text: string;
+  className: string;
+  rotate: number;
+  delay: number;
+  points?: number;
+}) {
+  const reduce = useReducedMotion();
+  const cx = 110;
+  const cy = 60;
+  const pts: string[] = [];
+  for (let i = 0; i < points * 2; i++) {
+    const a = (i / (points * 2)) * Math.PI * 2;
+    const rx = i % 2 === 0 ? 104 : 80;
+    const ry = i % 2 === 0 ? 56 : 40;
+    pts.push(`${(cx + Math.cos(a) * rx).toFixed(1)},${(cy + Math.sin(a) * ry).toFixed(1)}`);
+  }
+  return (
+    <motion.div
+      className={`absolute z-20 ${className}`}
+      initial={{ scale: 0, rotate: rotate - 20 }}
+      whileInView={{ scale: 1, rotate }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ ...spring, delay }}
+    >
+      <motion.div
+        animate={reduce ? undefined : { rotate: [0, -3, 0, 3, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay }}
+      >
+        <svg viewBox="0 0 220 120" className="w-[clamp(96px,13vw,190px)] drop-shadow-[0_6px_10px_rgba(20,20,20,0.18)]" aria-hidden>
+          <polygon points={pts.join(" ")} fill={fill} stroke="#ffffff" strokeWidth={5} strokeLinejoin="round" />
+          <text
+            x={cx}
+            y={cy + 2}
+            textAnchor="middle"
+            dominantBaseline="central"
+            fontSize={Math.min(34, 280 / label.length)}
+            fontWeight={700}
+            fill={text}
+            style={{ fontFamily: "var(--font-sans)" }}
+          >
+            {label}
+          </text>
+        </svg>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+// a designer's day, from review to launch (shown one card at a time)
+const notifications = [
+  { app: "Design review", body: "Prototype approved, ready to build" },
+  { app: "Usability test", body: "Every user finished the flow without help" },
+  { app: "Dev handoff", body: "Specs and components synced with the team" },
+  { app: "Launch day", body: "The new experience is live for everyone" },
+];
+
+/* ---------- laurel branch ---------- */
+
+type Pt = [number, number];
+const STEM: [Pt, Pt, Pt, Pt] = [
+  [54, 126], // bottom
+  [28, 106],
+  [20, 58],
+  [38, 10], // tip
+];
+
+function bez(t: number): Pt {
+  const [a, b, c, d] = STEM;
+  const u = 1 - t;
+  return [
+    u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0],
+    u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1],
+  ];
+}
+
+function bezAngle(t: number) {
+  const [a, b, c, d] = STEM;
+  const u = 1 - t;
+  const dx = 3 * u * u * (b[0] - a[0]) + 6 * u * t * (c[0] - b[0]) + 3 * t * t * (d[0] - c[0]);
+  const dy = 3 * u * u * (b[1] - a[1]) + 6 * u * t * (c[1] - b[1]) + 3 * t * t * (d[1] - c[1]);
+  return (Math.atan2(dy, dx) * 180) / Math.PI;
+}
+
+/** Pointed leaf lying along +x, base at the origin. */
+function leafPath(len: number) {
+  const w = len * 0.46;
+  const f = (n: number) => n.toFixed(2);
+  return `M0 0 C${f(len * 0.28)} ${f(-w * 1.15)} ${f(len * 0.78)} ${f(-w * 0.85)} ${f(len)} 0 C${f(len * 0.72)} ${f(w * 0.7)} ${f(len * 0.3)} ${f(w * 0.95)} 0 0Z`;
+}
+
+const LEAVES = (() => {
+  const out: { x: number; y: number; a: number; len: number }[] = [];
+  [0.06, 0.24, 0.42, 0.6, 0.77].forEach((t) => {
+    const len = 27 - 12 * t;
+    const [x, y] = bez(t);
+    out.push({ x, y, a: bezAngle(t) - 40, len }); // outer side
+    const t2 = Math.min(0.88, t + 0.09);
+    const [x2, y2] = bez(t2);
+    out.push({ x: x2, y: y2, a: bezAngle(t2) + 40, len: len * 0.9 }); // inner side
+  });
+  const [tx, ty] = bez(1);
+  out.push({ x: tx, y: ty, a: bezAngle(1), len: 15 }); // tip
+  return out;
+})();
+
+const STEM_D = `M${STEM[0].join(" ")} C${STEM[1].join(" ")} ${STEM[2].join(" ")} ${STEM[3].join(" ")}`;
+
+function Laurel({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 84 132"
+      className={`h-[76px] w-[48px] shrink-0 text-accent sm:h-24 sm:w-[61px] ${flip ? "-scale-x-100" : ""}`}
+      aria-hidden
+    >
+      <path d={STEM_D} fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" />
+      {LEAVES.map((l, i) => (
+        <g key={i} transform={`translate(${l.x.toFixed(2)} ${l.y.toFixed(2)}) rotate(${l.a.toFixed(1)})`}>
+          <path d={leafPath(l.len)} fill="currentColor" />
+          {/* centre vein */}
+          <path
+            d={`M${(l.len * 0.12).toFixed(2)} 0 L${(l.len * 0.8).toFixed(2)} 0`}
+            stroke="var(--color-paper)"
+            strokeWidth={1}
+            strokeLinecap="round"
+            opacity={0.55}
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/* ---------- curved arrow pointing up at the notifications ---------- */
+
+const ARROW: [Pt, Pt, Pt, Pt] = [
+  [8, 126],
+  [80, 126],
+  [112, 80],
+  [70, 18],
+];
+const ARROW_D = `M${ARROW[0].join(" ")} C${ARROW[1].join(" ")} ${ARROW[2].join(" ")} ${ARROW[3].join(" ")}`;
+const ARROW_HEAD = (() => {
+  const [, , p2, tip] = ARROW;
+  const bx = p2[0] - tip[0];
+  const by = p2[1] - tip[1];
+  const n = Math.hypot(bx, by);
+  const ux = bx / n;
+  const uy = by / n;
+  const rot = (deg: number): Pt => {
+    const r = (deg * Math.PI) / 180;
+    return [tip[0] + 13 * (ux * Math.cos(r) - uy * Math.sin(r)), tip[1] + 13 * (ux * Math.sin(r) + uy * Math.cos(r))];
+  };
+  const [a, b] = [rot(32), rot(-32)];
+  return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${tip.join(" ")} L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+})();
+
+function CurvedArrow() {
+  const reduce = useReducedMotion();
+  return (
+    <svg
+      viewBox="0 0 120 140"
+      fill="none"
+      className="absolute left-full -ml-1 hidden w-28 text-accent sm:block"
+      style={{ top: "calc(50% - 118px)" }}
+      aria-hidden
+    >
+      <motion.path
+        d={ARROW_D}
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinecap="round"
+        initial={reduce ? false : { pathLength: 0 }}
+        whileInView={{ pathLength: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.9, delay: 0.3, ease: [0.65, 0, 0.35, 1] }}
+      />
+      <motion.path
+        d={ARROW_HEAD}
+        stroke="currentColor"
+        strokeWidth={3}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={reduce ? false : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.2, delay: 1.15 }}
+      />
+    </svg>
+  );
+}
+
+const VISIBLE = 3; // cards visible in the stack at once
+
+function NotificationStack() {
+  const [front, setFront] = useState(0);
+  const [leaving, setLeaving] = useState<number | null>(null);
+  const [lifted, setLifted] = useState<number | null>(null); // stays on top while rising
+  const liftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const stage = useRef<HTMLButtonElement>(null);
+  const inView = useInView(stage, { once: true, margin: "-40px" });
+  const reduce = useReducedMotion();
+  const n = notifications.length;
+  useEffect(() => () => clearTimeout(liftTimer.current), []);
+
+  const next = () => {
+    setLeaving(front);
+    setLifted(front);
+    clearTimeout(liftTimer.current);
+    // once the card has risen clear of the stack, drop it behind the others
+    liftTimer.current = setTimeout(() => setLifted(null), 320);
+    setFront((f) => (f + 1) % n);
+  };
+
+  // resting look for a card at a stack position (0 = front)
+  const rest = (pos: number) => ({
+    y: Math.min(pos, VISIBLE - 1) * 20,
+    scale: 1 - Math.min(pos, VISIBLE - 1) * 0.06,
+    opacity: pos === 0 ? 1 : pos < VISIBLE ? 0.75 - (pos - 1) * 0.25 : 0,
+    filter: `blur(${Math.min(pos, VISIBLE - 1) * 1.5}px)`,
+    rotate: 0,
+  });
+
+  return (
+    <button
+      ref={stage}
+      type="button"
+      onClick={next}
+      aria-label={`Notification: ${notifications[front].app}, ${notifications[front].body}. Show the next one.`}
+      className="group absolute bottom-0 left-1/2 z-30 block h-[76px] w-[min(94%,560px)] -translate-x-1/2 cursor-pointer text-left sm:h-[88px]"
+    >
+      {notifications.map((note, i) => {
+        const pos = (i - front + n) % n; // 0 = front
+        const target = rest(pos);
+        const isLeaving = leaving === i && !reduce;
+
+        const animate = !inView
+          ? { ...target, y: target.y + 30, opacity: 0 }
+          : isLeaving
+            ? {
+                // lift up and away, then tuck in behind the stack
+                y: [0, -96, target.y],
+                scale: [1, 1.02, target.scale],
+                rotate: [0, -4, 0],
+                opacity: [1, 1, target.opacity],
+                filter: ["blur(0px)", "blur(0px)", target.filter],
+              }
+            : target;
+
+        const transition = isLeaving
+          ? { duration: 0.75, times: [0, 0.42, 1], ease: [0.45, 0, 0.2, 1] as const }
+          : {
+              type: "spring" as const,
+              stiffness: 240,
+              damping: 26,
+              delay: leaving !== null && inView ? 0.22 : 0, // step forward just after the top card lifts
+            };
+
+        return (
+          <motion.div
+            key={note.app}
+            initial={false}
+            animate={animate}
+            transition={transition}
+            onAnimationComplete={() => {
+              if (isLeaving) setLeaving(null);
+            }}
+            className="absolute inset-x-0 bottom-0 origin-bottom"
+            style={{ zIndex: lifted === i ? 20 : 10 - pos }}
+          >
+            <div className="flex items-start gap-4 rounded-2xl border border-white/70 bg-white/90 px-5 py-3.5 shadow-[0_12px_30px_rgba(20,20,20,0.12)] backdrop-blur-md transition-shadow group-hover:shadow-[0_16px_36px_rgba(20,20,20,0.16)] sm:py-4">
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-semibold text-ink sm:text-base">{note.app}</p>
+                <p className="truncate text-sm text-ink/60 sm:text-base">{note.body}</p>
+              </div>
+            </div>
+          </motion.div>
+        );
+      })}
+    </button>
+  );
+}
+
+export default function PhotoFeature() {
+  const [src, setSrc] = useState(PHOTO);
+  const reduce = useReducedMotion();
+
+  return (
+    <div className="relative mt-20 sm:mt-28">
+      {/* stage */}
+      <div className="relative mx-auto h-[clamp(460px,54vw,720px)]">
+        {/* curved glowing band, full bleed */}
+        <div className="pointer-events-none absolute top-[22%] left-1/2 h-[60%] w-screen -translate-x-1/2" aria-hidden>
+          <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="h-full w-full">
+            <defs>
+              <linearGradient id="band" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stopColor="#ffd3bf" />
+                <stop offset="0.22" stopColor="var(--color-accent)" />
+                <stop offset="0.5" stopColor="var(--color-accent-deep)" />
+                <stop offset="0.78" stopColor="var(--color-accent)" />
+                <stop offset="1" stopColor="#ffd3bf" />
+              </linearGradient>
+              <linearGradient id="gloss" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="#ffffff" stopOpacity="0.35" />
+                <stop offset="0.45" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0,0 Q720,90 1440,0 L1440,400 Q720,310 0,400 Z" fill="url(#band)" />
+            <path d="M0,0 Q720,90 1440,0 L1440,400 Q720,310 0,400 Z" fill="url(#gloss)" />
+          </svg>
+        </div>
+
+        {/* photo */}
+        <motion.div
+          className="absolute bottom-[8%] left-1/2 z-10 h-[88%] -translate-x-1/2"
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Image
+            src={src}
+            alt="Akula Sai"
+            width={800}
+            height={1000}
+            onError={() => setSrc(FALLBACK)}
+            className="h-full w-auto object-contain [mask-image:linear-gradient(to_bottom,#000_82%,transparent)]"
+          />
+        </motion.div>
+
+        {/* name tag with cursor */}
+        <motion.div
+          className="absolute top-0 left-1/2 z-30 -translate-x-1/2"
+          initial={{ opacity: 0, y: -10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ ...spring, delay: 0.3 }}
+        >
+          <motion.div
+            animate={reduce ? undefined : { y: [0, -6, 0] }}
+            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+            className="relative"
+          >
+            <span className="relative block -rotate-3 rounded-2xl bg-ink px-5 py-2.5 font-sans text-xl font-bold tracking-[-0.02em] text-paper shadow-xl sm:text-3xl">
+              Akula Sai
+              <span className="absolute -bottom-2.5 left-1/2 size-5 -translate-x-1/2 rotate-45 rounded-[3px] bg-ink" />
+            </span>
+            {/* cursor */}
+            <svg viewBox="0 0 24 24" className="absolute -right-5 -bottom-6 size-9 drop-shadow-md sm:size-11" aria-hidden>
+              <path d="M4 3l15 6.5-6.2 1.8L10.8 18z" fill="var(--color-accent)" stroke="#fff" strokeWidth={1.6} strokeLinejoin="round" />
+            </svg>
+          </motion.div>
+        </motion.div>
+
+        {/* stickers */}
+        <Burst label="Design" fill="#ffffff" text="var(--color-accent)" className="top-[46%] left-[calc(50%-clamp(150px,19vw,290px))]" rotate={-12} delay={0.4} />
+        <Burst label="Creativity" fill="var(--color-ink)" text="#ffffff" className="top-[38%] left-[calc(50%+clamp(30px,5vw,80px))]" rotate={10} delay={0.55} />
+        <Burst label="Research" fill="#ffd84d" text="var(--color-ink)" className="top-[60%] left-[calc(50%-clamp(40px,4vw,70px))]" rotate={6} delay={0.7} points={10} />
+
+        {/* stacked notifications: click to bring the next card to the front */}
+        <NotificationStack />
+      </div>
+
+      {/* caption */}
+      <div className="relative mx-auto mt-16 flex max-w-xl items-center justify-center gap-3 sm:mt-20 sm:gap-5">
+        <Laurel />
+        <p className="text-center font-sans text-xl leading-snug font-bold tracking-[-0.02em] text-ink sm:text-2xl">
+          Designs your users will love,
+          <br />
+          and your team can actually ship
+        </p>
+        {/* right laurel carries the arrow up to the notifications */}
+        <span className="relative">
+          <Laurel flip />
+          <CurvedArrow />
+        </span>
+      </div>
+    </div>
+  );
+}
