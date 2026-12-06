@@ -420,7 +420,7 @@ export default function PhotoFeature() {
 
         {/* stickers */}
         <Burst label="Vibe Coder" fill="var(--color-ink)" text="#ffffff" className="top-[24%] left-[calc(50%+clamp(70px,11vw,170px))]" rotate={10} delay={0.55} />
-        <Burst label="Pixel Perfect" fill="#ffffff" text="var(--color-accent)" className="top-[50%] left-[calc(50%-clamp(175px,24vw,360px))]" rotate={-12} delay={0.4} />
+        <Burst label="Design Systems" fill="#ffffff" text="var(--color-accent)" className="top-[50%] left-[calc(50%-clamp(175px,24vw,360px))]" rotate={-12} delay={0.4} />
         <Burst label="UX Obsessed" fill="#ffd84d" text="var(--color-ink)" className="top-[64%] right-[10px] sm:right-auto sm:left-[calc(50%+clamp(95px,14vw,215px))]" rotate={6} delay={0.7} />
         <Burst label="AI Native" fill="var(--color-accent)" text="#ffffff" className="top-[72%] left-[max(10px,calc(50%-clamp(185px,26vw,400px)))]" rotate={8} delay={0.85} />
         {/* tools I design with */}

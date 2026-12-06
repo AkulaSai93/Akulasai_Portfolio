@@ -3,6 +3,7 @@ import { Archivo, DM_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import DockNav from "@/components/nav/DockNav";
 
 // Archivo at its narrowest width + Black weight: closest free match to MD Nichrome.
 const archivo = Archivo({
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <SmoothScroll />
         {children}
+        <DockNav />
       </body>
     </html>
   );

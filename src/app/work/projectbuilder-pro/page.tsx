@@ -5,6 +5,7 @@ import {
   Callout,
   CaseHeader,
   CaseHero,
+  CaseLink,
   Heading,
   Label,
   MoreWorks,
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 const IMG = "/case-studies/projectbuilder-pro";
+const FIGMA_URL = "https://www.figma.com/design/WdFHJxs9FRhTyC8Yqn0Ab3/Untitled?node-id=3-49747";
 
 // ProjectBuilder Pro brand: lime on near-black. The darker olive keeps headings readable on white.
 const BRAND = { "--cs-accent": "#4d7a00", "--cs-accent-light": "#d4ff5c" } as React.CSSProperties;
@@ -54,9 +56,16 @@ export default function ProjectBuilderProCaseStudy() {
           tagline="One AI-powered platform where developers learn, build and ship real projects."
           tone="#0c0c0c"
           dark
-          actions={<StatusBadge dark>In development</StatusBadge>}
+          actions={
+            <>
+              <CaseLink href={FIGMA_URL} variant="brand">
+                View in Figma
+              </CaseLink>
+              <StatusBadge dark>In development</StatusBadge>
+            </>
+          }
         >
-          <Reveal className="relative mx-auto max-w-[min(820px,(100dvh-380px)*1.5)]">
+          <Reveal className="relative mx-auto max-w-[min(820px,(100dvh-470px)*1.5)]">
             <Browser src={`${IMG}/website-hero.webp`} w={1440} h={800} alt="ProjectBuilder Pro landing page" priority />
           </Reveal>
         </CaseHero>

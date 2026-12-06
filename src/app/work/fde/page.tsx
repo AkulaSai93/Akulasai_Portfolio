@@ -82,7 +82,7 @@ export default function FdeCaseStudy() {
             </>
           }
         >
-          <Reveal className="relative mx-auto mb-6 max-w-[min(1040px,(100dvh-300px)*1.45)] md:mb-10">
+          <Reveal className="relative mx-auto mb-6 max-w-[min(1040px,(100dvh-390px)*1.45)] md:mb-10">
             <Browser src={`${IMG}/hero-dash.webp`} w={1512} h={1000} alt="FDE learning dashboard" priority />
             {/* floating product moments around the dashboard */}
             <Float

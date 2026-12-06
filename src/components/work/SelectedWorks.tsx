@@ -23,6 +23,9 @@ type Project = {
   bg: string; // grainy gradient base
   accent: string;
   device: { src: string; w: number; h: number; className: string };
+  /** finished card artwork, split so text never overlaps it:
+   *  `top` = plain gradient behind the text (stretches to fit), `strip` = the visual below it */
+  art?: { top: string; strip: string; w: number; h: number };
   left: ReactNode;
   right: ReactNode;
 };
@@ -69,6 +72,7 @@ const projects: Project[] = [
     bg: gradient("#e6f5fe", "#5cc4ff", "#c4eaff", "#009ef7aa"), // ERP24K brand blue
     accent: "#009ef7",
     device: { src: "/projects/thumbs/erp24k-erp.webp", w: 1599, h: 1101, className: "bottom-[-8cqw] w-[108%]" },
+    art: { top: "/projects/thumbs/erp24k-top.webp", strip: "/projects/thumbs/erp24k-art.webp", w: 1200, h: 830 },
     left: (
       <Card className="w-[46cqw] -rotate-2">
         <p className={`${T} font-bold`}>Modules</p>
@@ -89,26 +93,6 @@ const projects: Project[] = [
     ),
   },
   {
-    href: "/work/projectbuilder-pro",
-    category: ["EdTech Platform", "AI Learning"],
-    title: "ProjectBuilder Pro",
-    desc: "Designed an AI-powered platform where developers pick real-world projects, build them in an AI-assisted workspace, get an engineering review and earn a certificate.",
-    bg: gradient("#f3f9e1", "#d4ff5c", "#ebf8c8", "#8fbf1faa"), // ProjectBuilder Pro lime
-    accent: "#4d7a00",
-    device: { src: "/case-studies/projectbuilder-pro/workspace-ai.webp", w: 1440, h: 970, className: "bottom-[-10cqw] w-[120%]" },
-    left: (
-      <Card className="w-[40cqw] -rotate-3">
-        <p className={`${T} font-bold`}>BuildSpace AI</p>
-        <p className={`${T} text-ink/70`}>Hints before answers</p>
-      </Card>
-    ),
-    right: (
-      <Card className="w-[36cqw] rotate-2">
-        <p className={`${T} font-bold`}>All 8 tests passed</p>
-      </Card>
-    ),
-  },
-  {
     href: "/work/capstone",
     category: ["Travel", "Flight Booking"],
     title: "Capstone Flight Booking",
@@ -116,6 +100,7 @@ const projects: Project[] = [
     bg: gradient("#eaf0f8", "#8fb0da", "#d3e1f2", "#335988aa"), // Capstone blue
     accent: "#335988",
     device: { src: "/case-studies/capstone/results.webp", w: 1440, h: 1060, className: "bottom-[-10cqw] w-[120%]" },
+    art: { top: "/projects/thumbs/capstone-top.webp", strip: "/projects/thumbs/capstone-art.webp", w: 1200, h: 994 },
     left: (
       <Card className="w-[40cqw] -rotate-3">
         <p className={`${T} font-bold`}>DEL → BOM</p>
@@ -136,6 +121,7 @@ const projects: Project[] = [
     bg: gradient("#fbecea", "#ff8a80", "#f8d3cf", "#d3202aaa"), // upGrad red
     accent: "#d3202a",
     device: { src: "/case-studies/fde/dashboard-v2.webp", w: 1512, h: 1425, className: "bottom-[-10cqw] w-[120%]" },
+    art: { top: "/projects/thumbs/fde-top-v5.webp", strip: "/projects/thumbs/fde-art-v5.webp", w: 1200, h: 725 },
     left: (
       <Card className="w-[40cqw] -rotate-3">
         <p className={`${T} font-bold`}>11 day streak</p>
@@ -149,80 +135,56 @@ const projects: Project[] = [
     ),
   },
   {
-    href: "/work/catalyst",
-    category: ["EdTech", "Website + Engagement"],
-    title: "uGSOT Catalyst",
-    desc: "Designed the end-to-end website and engagement for upGrad's 2-year tech accelerator that students take alongside college, from the first scroll to the first live session.",
-    bg: gradient("#fdf0ee", "#ffb4ad", "#fbd9d5", "#d71920aa"), // Catalyst red
-    accent: "#d71920",
-    device: { src: "/case-studies/catalyst/d-hero.webp", w: 1440, h: 900, className: "bottom-[-10cqw] w-[120%]" },
+    href: "/work/projectbuilder-pro",
+    category: ["EdTech Platform", "AI Learning"],
+    title: "ProjectBuilder Pro",
+    desc: "Designed an AI-powered platform where developers pick real-world projects, build them in an AI-assisted workspace, get an engineering review and earn a certificate.",
+    bg: gradient("#f3f9e1", "#d4ff5c", "#ebf8c8", "#8fbf1faa"), // ProjectBuilder Pro lime
+    accent: "#4d7a00",
+    device: { src: "/case-studies/projectbuilder-pro/workspace-ai.webp", w: 1440, h: 970, className: "bottom-[-10cqw] w-[120%]" },
+    art: { top: "/projects/thumbs/pbp-top-v5.webp", strip: "/projects/thumbs/pbp-art-v5.webp", w: 1200, h: 896 },
     left: (
       <Card className="w-[40cqw] -rotate-3">
-        <p className={`${T} font-bold`}>₹1 Cr prize pool</p>
-        <p className={`${T} text-ink/70`}>Hackathons every 6 months</p>
+        <p className={`${T} font-bold`}>BuildSpace AI</p>
+        <p className={`${T} text-ink/70`}>Hints before answers</p>
       </Card>
     ),
     right: (
       <Card className="w-[36cqw] rotate-2">
-        <p className={`${T} font-bold`}>Tech Score 67</p>
+        <p className={`${T} font-bold`}>All 8 tests passed</p>
       </Card>
     ),
   },
   {
-    category: ["SaaS Platform", "WhatsApp Automation"],
-    title: "WhatsApp Business Automation",
-    desc: "Designed and developed the complete marketing website for Getikk, creating a modern, responsive, and conversion-focused experience that effectively communicates the product's value.",
-    bg: gradient("#e6f4ee", "#5fd3ae", "#bdeedc", "#167a69aa"),
-    accent: "#167a69",
-    device: { src: "/projects/thumbs/getikk.webp", w: 1418, h: 1112, className: "bottom-[-14cqw] w-[100%]" },
+    href: "/work/citrus",
+    category: ["SaaS", "Project Management"],
+    title: "Citrus",
+    desc: "Designed a lighter, Jira-style project management tool built around weekly sprints, team-owned tasks and five simple statuses, plus its website. Now in daily use.",
+    bg: gradient("#fdf3e6", "#ffc46b", "#fde3bf", "#d9811caa"), // Citrus orange
+    accent: "#d9811c",
+    device: { src: "/case-studies/citrus/c-overview.webp", w: 1440, h: 900, className: "bottom-[-10cqw] w-[120%]" },
+    art: { top: "/projects/thumbs/citrus-top-v2.webp", strip: "/projects/thumbs/citrus-art-v2.webp", w: 1200, h: 835 },
     left: (
       <Card className="w-[40cqw] -rotate-3">
-        <p className={`${T} font-bold`}>Hello Akhil,</p>
-        <p className={`${T} text-ink/70`}>Welcome to Shree Jewellers!</p>
+        <p className={`${T} font-bold`}>In review → Live</p>
+        <p className={`${T} text-ink/70`}>Accepted by the lead</p>
       </Card>
     ),
     right: (
-      <Card className="w-[42cqw] rotate-2 space-y-[1cqw]">
-        {["View Latest Collection", "Track My Order"].map((t) => (
-          <p key={t} className={`${T} flex items-center gap-[1.2cqw] rounded-md bg-[#eef6f2] px-[1.4cqw] py-[0.9cqw] font-medium`}>
-            <Tick color="#167a69" />
-            {t}
-          </p>
-        ))}
+      <Card className="w-[36cqw] rotate-2">
+        <p className={`${T} font-bold`}>Sun → Sun sprint</p>
       </Card>
     ),
   },
   {
-    category: ["Jewellery SaaS", "Marketing Website"],
-    title: "ERP24K Jewellery Schemes",
-    desc: "Designed a conversion-focused marketing website that showcases ERP24K's digital jewellery savings scheme platform with a modern, user-centric experience.",
-    bg: gradient("#e8f0fc", "#7fb0ff", "#cfe2ff", "#2f7de1aa"),
-    accent: "#2f7de1",
-    device: { src: "/projects/thumbs/erp24k-schemes.webp", w: 1600, h: 556, className: "bottom-[4cqw] w-[150%]" },
-    left: (
-      <Card className="w-[44cqw] -rotate-3 space-y-[0.9cqw]">
-        {["No Joining Fee", "No Hidden Charges"].map((t) => (
-          <p key={t} className={`${T} flex items-center gap-[1.2cqw] font-medium`}>
-            <Tick color="#2f7de1" />
-            {t}
-          </p>
-        ))}
-      </Card>
-    ),
-    right: (
-      <Card className="w-[30cqw] rotate-3 text-center">
-        <p className="text-[max(20px,7cqw)] leading-none font-bold text-[#2f7de1]">0%</p>
-        <p className={`${T} mt-[0.8cqw] font-medium`}>No fees. No hassles.</p>
-      </Card>
-    ),
-  },
-  {
+    href: "/work/aimerz",
     category: ["EdTech Platform", "Website Design"],
     title: "India's First Job-Focused Learning Platform",
     desc: "Designed a modern website that showcases job-focused learning programs, career acceleration, and industry partnerships through an engaging and conversion-driven digital experience.",
     bg: gradient("#fcf5dc", "#ffd84d", "#ffeeaa", "#f6c624cc"),
     accent: "#c79a00",
     device: { src: "/projects/thumbs/learning-platform.webp", w: 1600, h: 907, className: "bottom-[-16cqw] w-[122%]" },
+    art: { top: "/projects/thumbs/aimerz-top-v2.webp", strip: "/projects/thumbs/aimerz-art-v2.webp", w: 1200, h: 830 },
     left: (
       <Card className="w-[30cqw] -rotate-3">
         <Stat value="4.5/5" label="2000+ reviews" color="#c79a00" />
@@ -232,6 +194,27 @@ const projects: Project[] = [
       <Card className="flex w-[44cqw] rotate-2 justify-between gap-[2cqw]">
         <Stat value="5000+" label="Enrolled" color="#141414" />
         <Stat value="350+" label="Placed" color="#c79a00" />
+      </Card>
+    ),
+  },
+  {
+    href: "/work/catalyst",
+    category: ["EdTech", "Website + Engagement"],
+    title: "uGSOT Catalyst",
+    desc: "Designed the end-to-end website and engagement for upGrad's 2-year tech accelerator that students take alongside college, from the first scroll to the first live session.",
+    bg: gradient("#fdf0ee", "#ffb4ad", "#fbd9d5", "#d71920aa"), // Catalyst red
+    accent: "#d71920",
+    device: { src: "/case-studies/catalyst/d-hero.webp", w: 1440, h: 900, className: "bottom-[-10cqw] w-[120%]" },
+    art: { top: "/projects/thumbs/catalyst-top.webp", strip: "/projects/thumbs/catalyst-art.webp", w: 1200, h: 825 },
+    left: (
+      <Card className="w-[40cqw] -rotate-3">
+        <p className={`${T} font-bold`}>₹1 Cr prize pool</p>
+        <p className={`${T} text-ink/70`}>Hackathons every 6 months</p>
+      </Card>
+    ),
+    right: (
+      <Card className="w-[36cqw] rotate-2">
+        <p className={`${T} font-bold`}>Tech Score 67</p>
       </Card>
     ),
   },
@@ -257,24 +240,28 @@ const projects: Project[] = [
     ),
   },
   {
-    category: ["Sustainability Platform", "Product Design"],
-    title: "RenewBin",
-    desc: "Designed a digital platform that simplifies waste collection, recycling, and sustainability tracking through an intuitive and user-friendly experience.",
-    bg: gradient("#e6f2e9", "#6fcf8f", "#c8ecd2", "#2a6a43aa"),
-    accent: "#2a6a43",
-    device: { src: "/projects/thumbs/renewbin.webp", w: 1444, h: 1032, className: "bottom-[-10cqw] w-[106%]" },
+    href: "/work/getikk",
+    category: ["SaaS Platform", "WhatsApp Automation"],
+    title: "WhatsApp Business Automation",
+    desc: "Designed and developed the complete marketing website for Getikk, creating a modern, responsive, and conversion-focused experience that effectively communicates the product's value.",
+    bg: gradient("#e6f4ee", "#5fd3ae", "#bdeedc", "#167a69aa"),
+    accent: "#167a69",
+    device: { src: "/projects/thumbs/getikk.webp", w: 1418, h: 1112, className: "bottom-[-14cqw] w-[100%]" },
+    art: { top: "/projects/thumbs/getikk-top-v2.webp", strip: "/projects/thumbs/getikk-art-v2.webp", w: 1200, h: 845 },
     left: (
-      <Card className="w-[36cqw] -rotate-3">
-        <p className={`${T} font-bold`}>Recycle at home</p>
-        <span className="mt-[1cqw] inline-block rounded-full bg-[#2a6a43] px-[1.8cqw] py-[0.7cqw] text-[max(9px,1.9cqw)] font-medium text-white">
-          Book a pickup
-        </span>
+      <Card className="w-[40cqw] -rotate-3">
+        <p className={`${T} font-bold`}>Hello Akhil,</p>
+        <p className={`${T} text-ink/70`}>Welcome to Shree Jewellers!</p>
       </Card>
     ),
     right: (
-      <Card className="w-[40cqw] rotate-3">
-        <p className={`${T} font-bold`}>Challenge</p>
-        <p className={`${T} text-ink/70`}>Recycle 15 kg of plastic, earn 100 points</p>
+      <Card className="w-[42cqw] rotate-2 space-y-[1cqw]">
+        {["View Latest Collection", "Track My Order"].map((t) => (
+          <p key={t} className={`${T} flex items-center gap-[1.2cqw] rounded-md bg-[#eef6f2] px-[1.4cqw] py-[0.9cqw] font-medium`}>
+            <Tick color="#167a69" />
+            {t}
+          </p>
+        ))}
       </Card>
     ),
   },
@@ -303,8 +290,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   return (
     <motion.article
-      className="group @container relative aspect-[472/690] overflow-hidden rounded-[12px] text-ink sm:aspect-[472/640] lg:aspect-[472/590]"
-      style={{ background: p.bg }}
+      className={`group @container relative h-full w-full overflow-hidden rounded-[12px] text-ink ${p.art ? "flex flex-col" : "aspect-[472/690] sm:aspect-[472/640] lg:aspect-[472/590]"}`}
+      style={{ background: p.art ? undefined : p.bg }}
       initial={reduce ? false : { clipPath: "inset(30% 30% 30% 30% round 36px)", opacity: 0.4 }}
       whileInView={{ clipPath: "inset(0% 0% 0% 0% round 12px)", opacity: 1 }}
       viewport={{ once: true, margin: "-12% 0px" }}
@@ -319,7 +306,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </span>
       )}
       {/* grain */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.3] mix-blend-overlay" style={{ backgroundImage: NOISE }} />
+      {!p.art && <div aria-hidden className="pointer-events-none absolute inset-0 opacity-[0.3] mix-blend-overlay" style={{ backgroundImage: NOISE }} />}
 
       {/* visuals hidden for now (to be redesigned); flip SHOW_VISUALS to bring them back */}
       {SHOW_VISUALS && (
@@ -339,6 +326,37 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         </>
       )}
 
+      {p.art ? (
+        <>
+          {/* text area: the artwork's own top gradient, stretched to fit the text */}
+          <div className="relative flex-1" style={{ backgroundImage: `url(${p.art.top})`, backgroundSize: "100% 100%" }}>
+      {/* content (Figma: 30px inset, 21px gap, 12px gap inside) */}
+          <div className="relative z-10 flex flex-col items-start gap-[max(14px,4.45cqw)] p-[max(20px,6.36cqw)]">
+            <p className="flex items-center gap-[max(8px,2.5cqw)] text-[max(14px,3.81cqw)] leading-normal whitespace-nowrap text-ink/80">
+              <span>{p.category[0]}</span>
+              <span aria-hidden className="size-[0.3em] rounded-full" style={{ background: p.accent }} />
+              <span>{p.category[1]}</span>
+            </p>
+            <div className="flex flex-col gap-[max(8px,2.54cqw)]">
+              <h3 className="text-[max(20px,5.08cqw)] leading-[1.15] font-bold tracking-[-0.01em]">{p.title}</h3>
+              <p className="max-w-[82%] text-[max(13px,3.02cqw)] leading-[1.45] text-ink/70">{p.desc}</p>
+            </div>
+          </div>
+          </div>
+          {/* the visual, always below the text */}
+          <div className="relative -mt-px overflow-hidden">
+            <Image
+              src={p.art.strip}
+              alt={`${p.title} preview`}
+              width={p.art.w}
+              height={p.art.h}
+              sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 94vw"
+              className="block h-auto w-full origin-bottom transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+            />
+          </div>
+        </>
+      ) : (
+        <>
       {/* content (Figma: 30px inset, 21px gap, 12px gap inside) */}
       <div className="relative z-10 flex flex-col items-start gap-[max(14px,4.45cqw)] p-[max(20px,6.36cqw)]">
         <p className="flex items-center gap-[max(8px,2.5cqw)] text-[max(14px,3.81cqw)] leading-normal whitespace-nowrap text-ink/80">
@@ -351,6 +369,8 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           <p className="max-w-[82%] text-[max(13px,3.02cqw)] leading-[1.45] text-ink/70">{p.desc}</p>
         </div>
       </div>
+        </>
+      )}
     </motion.article>
   );
 }
@@ -375,6 +395,20 @@ export default function SelectedWorks() {
             <ProjectCard key={p.title} project={p} index={i} />
           ),
         )}
+      </div>
+
+      <div className="mt-12 flex justify-center sm:mt-16">
+        <Link
+          href="/work"
+          className="group flex items-center gap-2 rounded-lg bg-ink py-2 pr-2 pl-5 text-[15px] font-semibold text-paper transition-transform hover:scale-[1.03] sm:text-base"
+        >
+          See all work
+          <span className="grid size-8 place-items-center rounded-lg bg-accent transition-transform duration-300 group-hover:rotate-45">
+            <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
+              <path d="M4 12 12 4M5 4h7v7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </Link>
       </div>
     </section>
   );

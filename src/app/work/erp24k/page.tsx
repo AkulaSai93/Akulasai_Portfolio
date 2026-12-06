@@ -69,7 +69,7 @@ export default function Erp24kCaseStudy() {
             </>
           }
         >
-          <Reveal className="relative mx-auto max-w-[min(780px,(100dvh-380px)*1.45)]">
+          <Reveal className="relative mx-auto max-w-[min(780px,(100dvh-470px)*1.45)]">
             <Browser src={`${IMG}/d-dashboard.webp`} w={1920} h={1319} alt="ERP24K dashboard" priority />
             <Phone src={`${IMG}/s-home.webp`} alt="Store24K home" className="absolute -bottom-10 -left-1 w-[24%] -rotate-6 md:-bottom-6 md:-left-6 md:w-[170px]" max={170} />
             <Phone src={`${IMG}/m-home.webp`} alt="My Jewellery home" className="absolute -right-1 -bottom-12 w-[24%] rotate-6 md:-right-6 md:-bottom-10 md:w-[170px]" max={170} />

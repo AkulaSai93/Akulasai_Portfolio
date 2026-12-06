@@ -6,6 +6,7 @@ import {
   Callout,
   CaseHeader,
   CaseHero,
+  CaseLink,
   Heading,
   Label,
   MoreWorks,
@@ -23,6 +24,7 @@ export const metadata: Metadata = {
 };
 
 const IMG = "/case-studies/capstone";
+const FIGMA_URL = "https://www.figma.com/design/WdFHJxs9FRhTyC8Yqn0Ab3/Untitled?node-id=4-49769";
 
 // Capstone brand blue (from the product's theme settings)
 const BRAND = { "--cs-accent": "#335988", "--cs-accent-light": "#9cbbe0" } as React.CSSProperties;
@@ -49,8 +51,14 @@ export default function CapstoneCaseStudy() {
       <CaseHeader />
       <main className="bg-white text-ink" style={BRAND}>
         {/* ---------- hero ---------- */}
-        <CaseHero name="Capstone" tagline="Flight booking that stays calm, from search to seat to refund." tone="#e8eff8">
-          <Reveal className="relative mx-auto max-w-[min(780px,(100dvh-380px)*1.6)]">
+        <CaseHero name="Capstone" tagline="Flight booking that stays calm, from search to seat to refund." tone="#e8eff8"
+          actions={
+            <CaseLink href={FIGMA_URL} variant="accent">
+              View in Figma
+            </CaseLink>
+          }
+        >
+          <Reveal className="relative mx-auto max-w-[min(780px,(100dvh-470px)*1.6)]">
             <Browser src={`${IMG}/home-hero.webp`} w={1440} h={820} alt="Capstone homepage with flight search" priority />
             <div className="absolute -right-1 -bottom-10 w-[30%] rotate-3 overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_24px_50px_-28px_rgba(20,20,20,0.45)] md:-right-8 md:-bottom-8 md:w-[190px]">
               <Image src={`${IMG}/travellers.webp`} width={259} height={268} alt="Traveller and cabin class picker" className="h-auto w-full" />

@@ -30,8 +30,6 @@ const IMG = "/case-studies/catalyst";
 const BRAND = { "--cs-accent": "#d71920", "--cs-accent-light": "#ff4d4f" } as React.CSSProperties;
 
 const LIVE_URL = "https://sot.upgrad.com/catalyst";
-// TODO: swap in the Figma link once it's shared
-const FIGMA_URL = LIVE_URL;
 
 // screenshot sizes
 const D = { w: 1440, h: 900 };
@@ -64,17 +62,12 @@ export default function CatalystCaseStudy() {
           tagline="Your college gives you a degree. Catalyst helps you catalyze it."
           tone="#fdeceb"
           actions={
-            <>
-              <CaseLink href={LIVE_URL} variant="accent">
-                Visit live website
-              </CaseLink>
-              <CaseLink href={FIGMA_URL} variant="outline">
-                View in Figma
-              </CaseLink>
-            </>
+            <CaseLink href={LIVE_URL} variant="accent">
+              Visit live website
+            </CaseLink>
           }
         >
-          <Reveal className="relative mx-auto mb-8 max-w-[min(820px,(100dvh-380px)*1.6)] md:mb-6">
+          <Reveal className="relative mx-auto mb-8 max-w-[min(820px,(100dvh-470px)*1.6)] md:mb-6">
             <Browser src={`${IMG}/d-hero.webp`} {...D} alt="uGSOT Catalyst website hero" priority />
             <Phone src={`${IMG}/m-hero.webp`} {...M} alt="Catalyst hero on mobile" className="absolute -bottom-10 -left-1 w-[22%] -rotate-6 md:-bottom-8 md:-left-10 md:w-[160px]" max={160} />
             <Phone src={`${IMG}/m-win.webp`} {...M} alt="₹1 Cr hackathons on mobile" className="absolute -right-1 -bottom-12 w-[22%] rotate-6 md:-right-10 md:-bottom-10 md:w-[160px]" max={160} />

@@ -17,6 +17,7 @@ export default function Hero() {
   return (
     <section
       ref={section}
+      id="home"
       className="relative flex min-h-dvh flex-col overflow-x-clip bg-paper"
       aria-labelledby="hero-title"
     >

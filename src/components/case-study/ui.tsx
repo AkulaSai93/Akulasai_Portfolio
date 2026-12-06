@@ -119,17 +119,17 @@ export function Stat({ value, label, tone = "#ffffff" }: { value: string; label:
 }
 
 /** slim top bar for case study pages */
-export function CaseHeader() {
+export function CaseHeader({ back = { href: "/work", label: "All work" } }: { back?: { href: string; label: string } }) {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/5 bg-white/85 backdrop-blur">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-3 sm:px-8">
-        <Link href="/#work" className="group flex items-center gap-2 text-sm font-medium text-ink">
+        <Link href={back.href} className="group flex items-center gap-2 text-sm font-medium text-ink">
           <span className="grid size-8 place-items-center rounded-lg bg-white transition-colors group-hover:bg-accent group-hover:text-paper">
             <svg viewBox="0 0 16 16" className="size-3.5" aria-hidden>
               <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          All work
+          {back.label}
         </Link>
         <Link href="/" className="font-display text-xl tracking-wide text-accent uppercase sm:text-2xl" aria-label="Akula Sai, home">
           Akula<span className="text-ink">.</span>Sai
@@ -151,7 +151,7 @@ export function CaseHero({ name, fullName, tagline, tone, children, actions, dar
   return (
     <section className="relative flex flex-col overflow-hidden md:min-h-[calc(100dvh-57px)]" style={{ background: tone }}>
       <div className="relative mx-auto w-full max-w-[1180px] flex-1 px-5 pt-8 pb-14 sm:px-8 sm:pt-14 md:pb-0">{children}</div>
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col gap-3 px-4 pb-4 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-6">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-col gap-3 px-4 pb-24 sm:flex-row sm:items-end sm:justify-between sm:px-6 sm:pb-28">
         <motion.h1
           className={`font-display leading-[0.8] uppercase ${long ? "text-[12.5vw] lg:text-[8.4vw]" : "text-[22vw] sm:text-[15vw] lg:text-[11.5vw]"} ${dark ? "text-[var(--cs-accent-light,var(--color-paper))]" : "text-[var(--cs-accent,var(--color-ink))]"}`}
           initial={reduce ? false : { y: "40%", opacity: 0 }}
