@@ -54,7 +54,7 @@ function Float({ src, w, h, alt, className }: { src: string; w: number; h: numbe
     <div
       className={`absolute overflow-hidden rounded-lg border border-white/10 bg-[#141414] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] ${className}`}
     >
-      <Image src={src} width={w} height={h} alt={alt} className="h-auto w-full" />
+      <Image src={src} width={w} height={h} sizes="(min-width: 768px) 360px, 45vw" alt={alt} className="h-auto w-full" />
     </div>
   );
 }

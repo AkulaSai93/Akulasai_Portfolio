@@ -6,16 +6,12 @@ import { motion, useInView, useReducedMotion, type Transition } from "motion/rea
 
 /*
  * Photo feature for the About section:
- * your cut-out photo in the middle, a curved glowing band behind it,
- * a name tag with a cursor, spiky stickers, stacked notification cards
- * and a small caption with laurels.
- *
- * Drop your cut-out photo (transparent background) at /public/about-photo.png.
- * Until it exists, the mascot is shown in its place.
+ * the mascot on a bean bag in the middle (Figma node 241:3845), a curved band
+ * behind it, a name tag with a cursor, spiky stickers, stacked notification
+ * cards and a small caption with laurels.
  */
 
-const PHOTO = "/about-mascot-figma.png"; // mascot on the bean bag (from Figma, node 241:3845)
-const FALLBACK = "/mascot.png";
+const PHOTO = "/about-mascot.webp";
 
 const spring: Transition = { type: "spring", stiffness: 260, damping: 15 };
 
@@ -334,7 +330,7 @@ function NotificationStack() {
             className="absolute inset-x-0 bottom-0 origin-bottom"
             style={{ zIndex: lifted === i ? 20 : 10 - pos }}
           >
-            <div className="flex items-start gap-4 rounded-2xl border border-white/70 bg-white/90 px-5 py-3.5 shadow-[0_12px_30px_rgba(20,20,20,0.12)] backdrop-blur-md transition-shadow group-hover:shadow-[0_16px_36px_rgba(20,20,20,0.16)] sm:py-4">
+            <div className="flex items-start gap-4 rounded-2xl border border-white/70 bg-white px-5 py-3.5 shadow-[0_12px_30px_rgba(20,20,20,0.12)] transition-shadow group-hover:shadow-[0_16px_36px_rgba(20,20,20,0.16)] sm:py-4">
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-ink sm:text-base">{note.app}</p>
                 <p className="truncate text-sm text-ink/60 sm:text-base">{note.body}</p>
@@ -348,13 +344,12 @@ function NotificationStack() {
 }
 
 export default function PhotoFeature() {
-  const [src, setSrc] = useState(PHOTO);
   const reduce = useReducedMotion();
 
   return (
     <div className="relative mt-20 sm:mt-28">
       {/* stage */}
-      <div className="relative mx-auto h-[clamp(460px,54vw,720px)]">
+      <div className="relative mx-auto h-[500px] sm:h-[clamp(460px,54vw,720px)]">
         {/* curved glowing band, full bleed */}
         <div className="pointer-events-none absolute top-[22%] left-1/2 h-[60%] w-screen -translate-x-1/2" aria-hidden>
           <svg viewBox="0 0 1440 400" preserveAspectRatio="none" className="h-full w-full">
@@ -378,18 +373,18 @@ export default function PhotoFeature() {
 
         {/* photo */}
         <motion.div
-          className="absolute bottom-[8%] left-1/2 z-10 h-[88%] -translate-x-1/2"
+          className="absolute bottom-[8%] left-1/2 z-10 h-[80%] w-max -translate-x-1/2 sm:h-[88%]"
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         >
           <Image
-            src={src}
+            src={PHOTO}
             alt="Akula Sai"
-            width={2398}
-            height={2624}
-            onError={() => setSrc(FALLBACK)}
+            width={600}
+            height={657}
+            sizes="(min-width: 640px) 600px, 420px"
             className="h-full w-auto object-contain [mask-image:linear-gradient(to_bottom,#000_90%,transparent)]"
           />
         </motion.div>

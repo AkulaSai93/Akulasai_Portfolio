@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import SplitHeading from "@/components/SplitHeading";
+import SplitHeading from "@/components/common/SplitHeading";
 import { motion, useReducedMotion } from "motion/react";
 
 /*

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
-import SplitHeading from "@/components/SplitHeading";
+import SplitHeading from "@/components/common/SplitHeading";
 import { motion, useReducedMotion } from "motion/react";
 import FooterRibbon from "./FooterRibbon";
 
@@ -62,8 +62,6 @@ export default function Footer() {
           fontSize={17}
           className="absolute inset-0 hidden size-full md:block"
         />
-        {/* soft glow */}
-        <div className="pointer-events-none absolute -top-40 -left-40 size-[520px] rounded-full bg-white/20 blur-[120px]" aria-hidden />
 
         <div className="relative max-w-4xl">
           <p className="flex items-center gap-2 text-sm font-medium text-paper/80 sm:text-base">
@@ -159,7 +157,7 @@ export default function Footer() {
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
             style={{ transformOrigin: "50% 100%" }}
           >
-            <Image src="/mascot-thanks-full.webp" alt="Thank you!" width={800} height={1218} className="h-auto w-full" />
+            <Image src="/mascot-thanks-full.webp" alt="Thank you!" width={800} height={1218} sizes="(min-width: 1024px) 260px, 220px" className="h-auto w-full" />
           </motion.div>
         </motion.div>
       </div>

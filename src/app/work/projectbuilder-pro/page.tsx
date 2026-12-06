@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 const IMG = "/case-studies/projectbuilder-pro";
-const FIGMA_URL = "https://www.figma.com/design/WdFHJxs9FRhTyC8Yqn0Ab3/Untitled?node-id=3-49747";
+const FIGMA_URL = "https://www.figma.com/design/BK2MCq33lHwtrFNXvvYQQk/ProjectBuilder-pro?node-id=1-32268";
 
 // ProjectBuilder Pro brand: lime on near-black. The darker olive keeps headings readable on white.
 const BRAND = { "--cs-accent": "#4d7a00", "--cs-accent-light": "#d4ff5c" } as React.CSSProperties;

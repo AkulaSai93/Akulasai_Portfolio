@@ -83,13 +83,13 @@ export default function Mascot({ className = "" }: { className?: string }) {
         <motion.span className="block h-full origin-bottom" style={{ rotate, x, skewY }}>
           <motion.span className="block h-full origin-bottom" animate={hop}>
             <Image
-              src="/mascot.png"
+              src="/mascot.webp"
               alt=""
               width={556}
               height={1186}
               priority
               draggable={false}
-              className="h-full w-auto drop-shadow-[0_18px_24px_rgba(21,19,18,0.12)]"
+              className="h-full w-auto"
             />
           </motion.span>
         </motion.span>

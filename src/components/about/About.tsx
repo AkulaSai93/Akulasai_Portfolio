@@ -17,7 +17,7 @@ const STATEMENT =
 const experience = [
   {
     company: "upGrad School of Technology",
-    logo: "/logos/upgrad.png",
+    logo: "/logos/upgrad.webp",
     logoBg: "bg-white",
     role: "UI/UX Designer",
     period: "Dec 2025 — Present",
@@ -25,7 +25,7 @@ const experience = [
   },
   {
     company: "Cixcent Technologies Private Limited",
-    logo: "/logos/cixcent.png",
+    logo: "/logos/cixcent.webp",
     logoBg: "bg-black",
     role: "UI/UX Designer",
     period: "May 2025 — Dec 2025",
@@ -33,7 +33,7 @@ const experience = [
   },
   {
     company: "Sutherland Global Services Pvt Ltd",
-    logo: "/logos/sutherland.png",
+    logo: "/logos/sutherland.webp",
     logoBg: "bg-white",
     role: "Associate (Spotify)",
     period: "Nov 2023 — Dec 2023",

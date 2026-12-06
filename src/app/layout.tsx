@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Archivo, DM_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-import SmoothScroll from "@/components/SmoothScroll";
+import SmoothScroll from "@/components/common/SmoothScroll";
 import DockNav from "@/components/nav/DockNav";
 
 // Archivo at its narrowest width + Black weight: closest free match to MD Nichrome.

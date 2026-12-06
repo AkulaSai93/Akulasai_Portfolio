@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import StepVisual from "./StepVisuals";
-import SplitHeading from "@/components/SplitHeading";
+import SplitHeading from "@/components/common/SplitHeading";
 import {
   motion,
   useMotionValue,

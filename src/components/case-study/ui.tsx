@@ -85,7 +85,7 @@ export function Browser({ src, w, h, alt, className = "", priority = false }: { 
 /** mobile screen in a slim dark frame, kept small */
 export function Phone({ src, w = 360, h = 800, alt, className = "", max = 190 }: { src: string; w?: number; h?: number; alt: string; className?: string; max?: number }) {
   return (
-    <div className={`${/(^|\s)w-/.test(className) ? "" : "w-full"} rounded-lg bg-ink p-[4px] shadow-[0_24px_44px_-24px_rgba(20,20,20,0.55)] ${className}`} style={{ maxWidth: max }}>
+    <div className={`${/(^|\s)w-/.test(className) ? "" : "w-full"} h-fit self-start rounded-lg bg-ink p-[4px] shadow-[0_24px_44px_-24px_rgba(20,20,20,0.55)] ${className}`} style={{ maxWidth: max }}>
       <div className="overflow-hidden rounded-[5px] bg-white">
         <Image src={src} alt={alt} width={w} height={h} sizes="190px" className="h-auto w-full" />
       </div>
@@ -121,7 +121,7 @@ export function Stat({ value, label, tone = "#ffffff" }: { value: string; label:
 /** slim top bar for case study pages */
 export function CaseHeader({ back = { href: "/work", label: "All work" } }: { back?: { href: string; label: string } }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/5 bg-white/85 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-ink/5 bg-white">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between px-5 py-3 sm:px-8">
         <Link href={back.href} className="group flex items-center gap-2 text-sm font-medium text-ink">
           <span className="grid size-8 place-items-center rounded-lg bg-white transition-colors group-hover:bg-accent group-hover:text-paper">

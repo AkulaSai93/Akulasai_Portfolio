@@ -29,8 +29,7 @@ const IMG = "/case-studies/erp24k";
 const BRAND = { "--cs-accent": "#009ef7", "--cs-accent-light": "#4cc3ff" } as React.CSSProperties;
 
 const LIVE_URL = "https://www.erp24k.com/";
-// TODO: swap in the Figma prototype link once it's shared
-const FIGMA_URL = LIVE_URL;
+const FIGMA_URL = "https://www.figma.com/design/wympAvGFcCMM8kVLjBLQ83/ERP-Project?node-id=1-92248";
 
 // soft tints used for the visual tiles
 const T = { cream: "#f3ead6", blue: "#e3ecfb", mint: "#dff1e8", lilac: "#ebe7fa", sage: "#e3e9da", sand: "#ede5cf" };

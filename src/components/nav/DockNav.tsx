@@ -82,7 +82,8 @@ export default function DockNav() {
   const [tip, setTip] = useState<string | null>(null);
   const [moving, setMoving] = useState(false);
   const [blink, setBlink] = useState(false);
-  const [look, setLook] = useState({ x: 0, y: 0 });
+  const lookX = useSpring(0, { stiffness: 300, damping: 22 });
+  const lookY = useSpring(0, { stiffness: 300, damping: 22 });
 
   const x = useSpring(0, { stiffness: 260, damping: 26, mass: 0.8 });
   const ready = useRef(false);
@@ -183,11 +184,12 @@ export default function DockNav() {
       const dx = e.clientX - cx;
       const dy = e.clientY - cy;
       const len = Math.hypot(dx, dy) || 1;
-      setLook({ x: (dx / len) * 2.4, y: (dy / len) * 1.8 });
+      lookX.set((dx / len) * 2.4);
+      lookY.set((dy / len) * 1.8);
     };
-    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointermove", onMove, { passive: true });
     return () => window.removeEventListener("pointermove", onMove);
-  }, [reduce, x]);
+  }, [reduce, x, lookX, lookY]);
 
   const enter = (it: Item) => {
     setHovered(it.key);
@@ -252,10 +254,10 @@ export default function DockNav() {
                 {!squint && (
                   <motion.circle
                     r={2.6}
+                    cx={cx}
+                    cy={15.5}
                     fill="var(--color-ink)"
-                    initial={false}
-                    animate={{ cx: cx + look.x, cy: 15.5 + look.y }}
-                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                    style={{ x: lookX, y: lookY }}
                   />
                 )}
               </g>

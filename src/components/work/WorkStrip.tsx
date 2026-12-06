@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useAnimationFrame, useReducedMotion } from "motion/react";
 
 /*
@@ -10,52 +10,38 @@ import { useAnimationFrame, useReducedMotion } from "motion/react";
  * - always moves right-to-left; scrolling (either way) gives a short speed boost
  * - cards shrink to 95% as they pass the middle of the screen
  *
- * Put each project's cover image at the path in `image` (square works best).
- * Until an image exists, the card shows the project name on a coloured tile.
+ * Each card: label + title on a coloured tile, with a transparent square
+ * artwork (public/gallery/*.webp, from the Figma frames) between them.
  */
 
 type Work = { title: string; tag: string; image: string; tone: string };
 
 // Design Gallery pieces (from the current portfolio)
 const works: Work[] = [
-  { title: "Jewellery ERP", tag: "Enterprise dashboard", image: "", tone: "bg-ink text-paper" },
-  { title: "RTA M-Wallet", tag: "Hackathon redesign", image: "", tone: "bg-accent text-paper" },
-  { title: "Android Calculator", tag: "UX critique", image: "", tone: "bg-[#ffd84d] text-ink" },
-  { title: "AI Chatbot for Healthcare", tag: "Conversational UI", image: "", tone: "bg-white text-ink" },
-  { title: "Community Reporting App", tag: "Civic mobile app", image: "", tone: "bg-[#f3dcd3] text-ink" },
+  { title: "AI Chatbot for Healthcare", tag: "Conversational UI", image: "/gallery/chat-v2.webp", tone: "bg-[#f3dcd3] text-ink" },
+  { title: "Jewellery ERP Dashboard", tag: "Enterprise dashboard", image: "/gallery/erp-v2.webp", tone: "bg-ink text-paper" },
+  { title: "RTA M-Wallet", tag: "Hackathon redesign", image: "/gallery/rta-v2.webp", tone: "bg-accent text-paper" },
+  { title: "Critiquing Android Calculator App", tag: "UX critique", image: "/gallery/calc-v2.webp", tone: "bg-[#ffd84d] text-ink" },
 ];
 
 function Card({ work }: { work: Work }) {
-  const [failed, setFailed] = useState(!work.image); // no image → show the title tile
   return (
     <figure
-      className={`group/card relative aspect-square w-[68vw] shrink-0 overflow-hidden rounded-xl sm:w-[42vw] md:w-[34vw] lg:w-[500px] ${
-        failed ? work.tone : "bg-ink/5"
-      }`}
+      className={`group/card @container relative aspect-square w-[68vw] shrink-0 overflow-hidden rounded-xl sm:w-[42vw] md:w-[34vw] lg:w-[500px] ${work.tone}`}
     >
-      {!failed ? (
-        <Image
-          src={work.image}
-          alt={`${work.title}, ${work.tag}`}
-          fill
-          sizes="(min-width: 1024px) 500px, (min-width: 768px) 34vw, (min-width: 640px) 42vw, 68vw"
-          onError={() => setFailed(true)}
-          className="object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
-        />
-      ) : (
-        // stand-in tile until the cover image is added
-        <div className="flex size-full flex-col justify-between p-6 sm:p-8">
-          <span className="text-xs font-semibold tracking-[0.16em] uppercase opacity-70 sm:text-sm">{work.tag}</span>
-          <span className="font-sans text-[clamp(1.9rem,4.4vw,3.6rem)] leading-[0.95] font-bold tracking-[-0.03em] uppercase">{work.title}</span>
-        </div>
-      )}
-
-      {/* label on hover (for image cards) */}
-      {!failed && (
-        <figcaption className="pointer-events-none absolute inset-x-3 bottom-3 translate-y-2 rounded-full bg-ink/85 px-4 py-2 text-sm font-medium text-paper opacity-0 backdrop-blur transition-all duration-300 group-hover/card:translate-y-0 group-hover/card:opacity-100">
-          {work.title} · <span className="text-paper/70">{work.tag}</span>
-        </figcaption>
-      )}
+      {/* transparent artwork on the card's colour, between the label and the title */}
+      <Image
+        src={work.image}
+        alt={`${work.title}, ${work.tag}`}
+        fill
+        loading="eager" // only 4 small files; no blank cards sliding into view
+        sizes="(min-width: 1024px) 500px, (min-width: 768px) 34vw, (min-width: 640px) 42vw, 68vw"
+        className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:-translate-y-[2%] group-hover/card:scale-[1.03]"
+      />
+      <figcaption className="pointer-events-none relative flex size-full flex-col justify-between p-6 sm:p-8">
+        <span className="text-xs font-semibold tracking-[0.16em] uppercase opacity-70 sm:text-sm">{work.tag}</span>
+        <span className="font-sans text-[6.4cqw] leading-[1.02] font-bold tracking-[-0.03em] uppercase">{work.title}</span>
+      </figcaption>
     </figure>
   );
 }
@@ -84,32 +70,62 @@ export default function WorkStrip() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // cache layout (offsetLeft ignores transforms, so it never needs re-reading per frame)
+  const layout = useRef({ setW: 0, boxW: 0, slides: [] as { el: HTMLElement; mid: number }[] });
+  const scales = useRef<number[]>([]);
+  const visible = useRef(true);
+  useEffect(() => {
+    const box = wrap.current;
+    const el = track.current;
+    if (!box || !el) return;
+    const measure = () => {
+      layout.current = {
+        setW: firstSet.current?.offsetWidth ?? 0,
+        boxW: box.clientWidth,
+        slides: [...el.querySelectorAll<HTMLElement>("[data-slide]")].map((s) => ({
+          el: s,
+          mid: s.offsetLeft + s.offsetWidth / 2,
+        })),
+      };
+      scales.current = layout.current.slides.map(() => 1);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(box);
+    // only animate while the strip is on screen
+    const io = new IntersectionObserver(([e]) => (visible.current = e.isIntersecting), { rootMargin: "100px 0px" });
+    io.observe(box);
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, []);
+
   useAnimationFrame((_, delta) => {
     const el = track.current;
-    const set = firstSet.current;
-    const box = wrap.current;
-    if (!el || !set || !box) return;
+    const L = layout.current;
+    if (!el || !visible.current || !L.setW) return;
     const f = Math.min(delta, 50) / (1000 / 60); // frames elapsed at 60fps
 
     if (!reduce) {
       boost.current *= Math.pow(0.92, f);
       x.current -= (BASE_SPEED + boost.current) * f; // always right-to-left
-      const w = set.offsetWidth;
-      if (w > 0) {
-        x.current %= w;
-        if (x.current > 0) x.current -= w;
-      }
+      x.current %= L.setW;
+      if (x.current > 0) x.current -= L.setW;
       el.style.transform = `translate3d(${x.current}px,0,0)`;
     }
 
-    // cards ease down to 95% as they pass the centre of the screen
-    const r = box.getBoundingClientRect();
-    const centre = r.left + r.width / 2;
-    const half = r.width / 2;
-    el.querySelectorAll<HTMLElement>("[data-slide]").forEach((s) => {
-      const b = s.getBoundingClientRect();
-      const d = Math.min(1, Math.abs(b.left + b.width / 2 - centre) / half);
-      s.style.transform = `scale(${0.95 + 0.05 * d})`;
+    // cards ease down to 95% as they pass the centre of the screen (pure maths, no layout reads)
+    const half = L.boxW / 2;
+    L.slides.forEach((sl, i) => {
+      const mid = sl.mid + x.current;
+      if (mid < -half || mid > L.boxW + half) return; // off screen
+      const d = Math.min(1, Math.abs(mid - half) / half);
+      const sc = Math.round((0.95 + 0.05 * d) * 1000) / 1000;
+      if (sc !== scales.current[i]) {
+        scales.current[i] = sc;
+        sl.el.style.transform = `scale(${sc})`;
+      }
     });
   });
 
@@ -124,7 +140,7 @@ export default function WorkStrip() {
             aria-hidden={copy > 0}
           >
             {works.map((w) => (
-              <div key={`${copy}-${w.title}`} data-slide className="shrink-0 origin-center">
+              <div key={`${copy}-${w.title}`} data-slide className="shrink-0 origin-center will-change-transform">
                 <Card work={w} />
               </div>
             ))}

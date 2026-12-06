@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { useAnimationFrame, useReducedMotion } from "motion/react";
 
 /*
@@ -25,20 +25,45 @@ export default function FooterRibbon({ id, d, viewBox, width, fontSize, classNam
   const reduce = useReducedMotion();
   const textPath = useRef<SVGTextPathElement>(null);
   const offset = useRef(0);
+  const half = useRef(0);
+  const visible = useRef(false);
+  const svg = useRef<SVGSVGElement>(null);
+
+  // measure the text once (and on resize), and only animate while on screen
+  useEffect(() => {
+    const el = svg.current;
+    if (!el) return;
+    const measure = () => {
+      const text = textPath.current?.parentElement as unknown as SVGTextElement | null;
+      half.current = text ? text.getComputedTextLength() / 2 : 0;
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const io = new IntersectionObserver(([e]) => {
+      visible.current = e.isIntersecting;
+      if (e.isIntersecting && !half.current) measure();
+    });
+    io.observe(el);
+    return () => {
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, []);
 
   useAnimationFrame((_, delta) => {
     const tp = textPath.current;
-    if (!tp || reduce) return;
-    const text = tp.parentElement as unknown as SVGTextElement | null;
-    const half = text ? text.getComputedTextLength() / 2 : 0;
-    if (!half) return;
+    if (!tp || reduce || !visible.current) return;
+    const h = half.current;
+    if (!h) return;
     offset.current -= SPEED * (Math.min(delta, 50) / (1000 / 60));
-    if (offset.current <= -half) offset.current += half;
+    if (offset.current <= -h) offset.current += h;
     tp.setAttribute("startOffset", String(offset.current));
   });
 
   return (
-    <svg viewBox={viewBox} preserveAspectRatio={preserve} className={`pointer-events-none ${className}`} aria-hidden>
+    <svg ref={svg} viewBox={viewBox} preserveAspectRatio={preserve} className={`pointer-events-none ${className}`} aria-hidden>
       <defs>
         <path id={id} d={d} />
       </defs>
