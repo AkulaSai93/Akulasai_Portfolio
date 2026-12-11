@@ -16,7 +16,7 @@ import {
   TextBlock,
   Tile,
 } from "@/components/case-study/ui";
-import { otherWork } from "@/components/case-study/projects";
+import { otherWork } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Getikk, WhatsApp automation website — Akula Sai",
@@ -68,7 +68,7 @@ export default function GetikkCaseStudy() {
           }
         >
           <Reveal className="relative mx-auto mb-8 max-w-[min(820px,(100dvh-470px)*1.6)] md:mb-6">
-            <Browser src={`${IMG}/g-hero.webp`} {...D} alt="Getikk homepage" priority />
+            <Browser src={`${IMG}/g-hero.webp`} {...D} alt="Getikk homepage" preload />
             <Phone src={`${IMG}/gm-hero.webp`} {...M} alt="Getikk homepage on mobile" className="absolute -bottom-10 -left-1 w-[22%] -rotate-6 md:-bottom-8 md:-left-10 md:w-[160px]" max={160} />
             <Phone src={`${IMG}/gm-chatbot.webp`} {...M} alt="WhatsApp chatbot on mobile" className="absolute -right-1 -bottom-12 w-[22%] rotate-6 md:-right-10 md:-bottom-10 md:w-[160px]" max={160} />
           </Reveal>

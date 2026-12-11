@@ -18,7 +18,7 @@ import {
   TextBlock,
   Tile,
 } from "@/components/case-study/ui";
-import { otherWork } from "@/components/case-study/projects";
+import { otherWork } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "FDE Program, website and LMS — Akula Sai",
@@ -85,7 +85,7 @@ function FdeCaseStudy() {
           }
         >
           <Reveal className="relative mx-auto mb-6 max-w-[min(1040px,(100dvh-390px)*1.45)] md:mb-10">
-            <Browser src={`${IMG}/hero-dash.webp`} w={1512} h={1000} alt="FDE learning dashboard" priority />
+            <Browser src={`${IMG}/hero-dash.webp`} w={1512} h={1000} alt="FDE learning dashboard" preload />
             {/* floating product moments around the dashboard */}
             <Float
               src={`${IMG}/f-paid.webp`}

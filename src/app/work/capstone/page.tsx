@@ -18,7 +18,7 @@ import {
   TextBlock,
   Tile,
 } from "@/components/case-study/ui";
-import { otherWork } from "@/components/case-study/projects";
+import { otherWork } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "Capstone, flight booking platform — Akula Sai",
@@ -61,7 +61,7 @@ function CapstoneCaseStudy() {
           }
         >
           <Reveal className="relative mx-auto max-w-[min(780px,(100dvh-470px)*1.6)]">
-            <Browser src={`${IMG}/home-hero.webp`} w={1440} h={820} alt="Capstone homepage with flight search" priority />
+            <Browser src={`${IMG}/home-hero.webp`} w={1440} h={820} alt="Capstone homepage with flight search" preload />
             <div className="absolute -right-1 -bottom-10 w-[30%] rotate-3 overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_24px_50px_-28px_rgba(20,20,20,0.45)] md:-right-8 md:-bottom-8 md:w-[190px]">
               <Image src={`${IMG}/travellers.webp`} width={259} height={268} sizes="(min-width: 768px) 190px, 30vw" alt="Traveller and cabin class picker" className="h-auto w-full" />
             </div>

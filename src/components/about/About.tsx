@@ -188,7 +188,7 @@ export default function About() {
       <PhotoFeature />
 
       {/* Experience */}
-      <div className="mx-auto mt-24 max-w-5xl sm:mt-32">
+      <div className="mx-auto mt-12 max-w-5xl sm:mt-20">
         <h3 className="text-xs font-medium tracking-[0.2em] text-ink uppercase sm:text-sm">Experience</h3>
         <ul className="mt-6 border-b-2 border-ink">
           {experience.map((job, i) => (

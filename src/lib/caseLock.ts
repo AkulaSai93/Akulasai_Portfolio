@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
-import { LOCKED_SLUGS } from "@/components/case-study/projects";
+import { LOCKED_SLUGS } from "@/data/projects";
 
 /** Each locked case study has its own cookie, so unlocking one doesn't open the others. */
 export const lockCookie = (slug: string) => `cs_unlock_${slug}`;

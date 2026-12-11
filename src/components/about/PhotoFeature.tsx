@@ -15,7 +15,6 @@ const PHOTO = "/about-mascot.webp";
 
 const spring: Transition = { type: "spring", stiffness: 260, damping: 15 };
 
-/** Spiky starburst sticker with a word in the middle. */
 /** Figma mark (official five-shape logo) */
 function FigmaMark({ className = "" }: { className?: string }) {
   return (
@@ -258,6 +257,7 @@ function NotificationStack() {
   const [front, setFront] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [lifted, setLifted] = useState<number | null>(null); // stays on top while rising
+  const [tapped, setTapped] = useState(false); // hides the mobile "Click here" hint after the first tap
   const liftTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const stage = useRef<HTMLButtonElement>(null);
   const inView = useInView(stage, { once: true, margin: "-40px" });
@@ -266,6 +266,7 @@ function NotificationStack() {
   useEffect(() => () => clearTimeout(liftTimer.current), []);
 
   const next = () => {
+    setTapped(true);
     setLeaving(front);
     setLifted(front);
     clearTimeout(liftTimer.current);
@@ -339,6 +340,28 @@ function NotificationStack() {
           </motion.div>
         );
       })}
+
+      {/* mobile only: a cursor that taps the card, so people know it's clickable */}
+      {!tapped && inView && (
+        <motion.span
+          aria-hidden
+          className="pointer-events-none absolute -top-9 right-[3%] z-40 flex items-start sm:hidden"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ ...spring, delay: 0.8 }}
+        >
+          <motion.span
+            className="flex items-start"
+            animate={reduce ? undefined : { x: [0, -4, 0], y: [0, -4, 0], scale: [1, 0.86, 1] }}
+            transition={{ duration: 1.3, repeat: Infinity, ease: "easeInOut", repeatDelay: 0.3 }}
+          >
+            <svg viewBox="0 0 24 24" className="size-8 drop-shadow-md" aria-hidden>
+              <path d="M4 3l15 6.5-6.2 1.8L10.8 18z" fill="var(--color-accent)" stroke="#fff" strokeWidth={1.6} strokeLinejoin="round" />
+            </svg>
+            <span className="mt-5 -ml-1.5 rounded-full bg-ink px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-paper shadow-md">Click here</span>
+          </motion.span>
+        </motion.span>
+      )}
     </button>
   );
 }

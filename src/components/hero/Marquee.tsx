@@ -1,8 +1,7 @@
 const phrases = [
+  "Problem statement to prototype in 48 hours",
   "Making every tap a story",
-  "Designing for humans, not screens",
   "Turning ideas into experiences",
-  "Guided by curiosity",
 ];
 
 function Row() {
@@ -25,7 +24,8 @@ function Row() {
 
 export default function Marquee() {
   return (
-    <div className="relative z-20 -mx-[10vw] -rotate-3 overflow-hidden rounded-full bg-accent py-4 sm:py-5">
+    <div className="relative z-20 -mx-[10vw] -rotate-3 overflow-hidden rounded-full bg-accent py-4 pl-[13vw] sm:py-5">
+      {/* the band runs 10vw past each edge; the left padding puts the first phrase on screen at load */}
       <p className="sr-only">{phrases.join(". ")}</p>
       <div
         className="flex w-max animate-marquee font-display text-4xl text-paper uppercase sm:text-6xl"

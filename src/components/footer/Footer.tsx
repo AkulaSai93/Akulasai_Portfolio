@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState, useSyncExternalStore } from "react";
 import SplitHeading from "@/components/common/SplitHeading";
 import { motion, useReducedMotion } from "motion/react";
+import { EMAIL, MAILTO, SOCIAL } from "@/data/site";
 import FooterRibbon from "./FooterRibbon";
 
 /*
@@ -12,11 +13,9 @@ import FooterRibbon from "./FooterRibbon";
  * a live India time, back-to-top, and the mascot waving goodbye.
  */
 
-const EMAIL = "saiakula620@gmail.com";
-
 const socials = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/akula-sai-31b303275/" },
-  { label: "Instagram", href: "https://www.instagram.com/its_sj93/" },
+  { label: "LinkedIn", href: SOCIAL.linkedin },
+  { label: "Instagram", href: SOCIAL.instagram },
 ];
 
 // live clock (India time), updated every 30s
@@ -46,7 +45,7 @@ export default function Footer() {
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${EMAIL}`;
+      window.location.href = MAILTO;
     }
   };
 
@@ -81,7 +80,7 @@ export default function Footer() {
           {/* big email + copy */}
           <div className="mt-10 flex flex-wrap items-center gap-3 sm:mt-14 sm:gap-4">
             <a
-              href={`mailto:${EMAIL}`}
+              href={MAILTO}
               className="group relative font-sans text-[clamp(1.2rem,3.6vw,2.8rem)] font-bold tracking-[-0.03em] break-all"
             >
               {EMAIL}

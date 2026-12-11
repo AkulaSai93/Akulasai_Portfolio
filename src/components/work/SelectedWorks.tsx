@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import SplitHeading from "@/components/common/SplitHeading";
-import { isLockedHref } from "@/components/case-study/projects";
+import { CARD_ART, isLockedHref, type CardArt } from "@/data/projects";
 
 /*
  * "Work that shipped": cards in a 3-column grid (Figma node 240:703).
@@ -20,7 +20,7 @@ type Project = {
   href?: string; // case study page
   /** card artwork, split so text never overlaps it:
    *  `top` = plain gradient behind the text (stretches to fit), `strip` = the visual below it */
-  art?: { top: string; strip: string; w: number; h: number };
+  art?: CardArt;
   /** no artwork yet: grainy gradient background + a big "Coming soon" */
   soon?: { bg: string };
 };
@@ -51,7 +51,7 @@ const projects: Project[] = [
     title: "ERP24K Jewellery ERP",
     desc: "Designed a comprehensive ERP application that helps jewellery retailers manage inventory, billing, sales, customer relationships, accounting, and day-to-day operations from a single platform.",
     accent: "#009ef7",
-    art: { top: "/projects/thumbs/erp24k-top.webp", strip: "/projects/thumbs/erp24k-art.webp", w: 1200, h: 830 },
+    art: CARD_ART.erp24k,
   },
   {
     href: "/work/catalyst",
@@ -59,7 +59,7 @@ const projects: Project[] = [
     title: "uGSOT Catalyst",
     desc: "Designed the end-to-end website and engagement for upGrad's 2-year tech accelerator that students take alongside college, from the first scroll to the first live session.",
     accent: "#d71920",
-    art: { top: "/projects/thumbs/catalyst-top.webp", strip: "/projects/thumbs/catalyst-art.webp", w: 1200, h: 825 },
+    art: CARD_ART.catalyst,
   },
   {
     href: "/work/aimerz",
@@ -67,7 +67,7 @@ const projects: Project[] = [
     title: "India's First Job-Focused Learning Platform",
     desc: "Designed a modern website that showcases job-focused learning programs, career acceleration, and industry partnerships through an engaging and conversion-driven digital experience.",
     accent: "#c79a00",
-    art: { top: "/projects/thumbs/aimerz-top-v2.webp", strip: "/projects/thumbs/aimerz-art-v2.webp", w: 1200, h: 830 },
+    art: CARD_ART.aimerz,
   },
   {
     href: "/work/capstone",
@@ -75,7 +75,7 @@ const projects: Project[] = [
     title: "Capstone Flight Booking",
     desc: "Designed a flight booking website that takes travellers from search to seat in four steps, plus the admin panel that runs flights, bookings, refunds and the site's theme.",
     accent: "#335988",
-    art: { top: "/projects/thumbs/capstone-top.webp", strip: "/projects/thumbs/capstone-art.webp", w: 1200, h: 994 },
+    art: CARD_ART.capstone,
   },
   {
     href: "/work/fde",
@@ -83,7 +83,7 @@ const projects: Project[] = [
     title: "FDE Program",
     desc: "Designed the website and learning platform for upGrad's AI Forward Deployed Engineer program, from free videos to a ₹99 unlock, projects, streaks and a certificate.",
     accent: "#d3202a",
-    art: { top: "/projects/thumbs/fde-top-v5.webp", strip: "/projects/thumbs/fde-art-v5.webp", w: 1200, h: 725 },
+    art: CARD_ART.fde,
   },
   {
     href: "/work/projectbuilder-pro",
@@ -91,7 +91,7 @@ const projects: Project[] = [
     title: "ProjectBuilder Pro",
     desc: "Designed an AI-powered platform where developers pick real-world projects, build them in an AI-assisted workspace, get an engineering review and earn a certificate.",
     accent: "#4d7a00",
-    art: { top: "/projects/thumbs/pbp-top-v5.webp", strip: "/projects/thumbs/pbp-art-v5.webp", w: 1200, h: 896 },
+    art: CARD_ART["projectbuilder-pro"],
   },
   {
     href: "/work/citrus",
@@ -99,7 +99,7 @@ const projects: Project[] = [
     title: "Citrus",
     desc: "Designed a lighter, Jira-style project management tool built around weekly sprints, team-owned tasks and five simple statuses, plus its website. Now in daily use.",
     accent: "#d9811c",
-    art: { top: "/projects/thumbs/citrus-top-v2.webp", strip: "/projects/thumbs/citrus-art-v2.webp", w: 1200, h: 835 },
+    art: CARD_ART.citrus,
   },
   {
     href: "/work/getikk",
@@ -107,7 +107,7 @@ const projects: Project[] = [
     title: "WhatsApp Business Automation",
     desc: "Designed and developed the complete marketing website for Getikk, creating a modern, responsive, and conversion-focused experience that effectively communicates the product's value.",
     accent: "#167a69",
-    art: { top: "/projects/thumbs/getikk-top-v2.webp", strip: "/projects/thumbs/getikk-art-v2.webp", w: 1200, h: 845 },
+    art: CARD_ART.getikk,
   },
 ];
 
@@ -211,7 +211,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
 
 export default function SelectedWorks() {
   return (
-    <section id="work" aria-labelledby="works-title" className="relative bg-paper px-3 pt-16 pb-24 sm:px-4 sm:pt-24 sm:pb-32">
+    <section id="work" aria-labelledby="works-title" className="relative bg-paper px-3 pt-16 pb-10 sm:px-4 sm:pt-24 sm:pb-16">
       <SplitHeading
         id="works-title"
         className="px-2 text-center font-sans text-[clamp(1.6rem,8.4vw,6rem)] leading-[0.95] font-bold tracking-[-0.035em] whitespace-nowrap text-ink uppercase"

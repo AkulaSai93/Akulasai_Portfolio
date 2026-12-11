@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion } from "motion/react";
 import Header from "./Header";
 import HeroLine from "./HeroLine";
-import AwardChip, { awards } from "./AwardBadge";
+import AwardChip, { awards } from "./AwardChip";
 import Mascot from "./Mascot";
 import Marquee from "./Marquee";
 

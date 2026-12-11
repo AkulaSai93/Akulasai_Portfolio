@@ -2,9 +2,8 @@
 
 import { useRouter } from "next/navigation";
 import { useActionState, useEffect } from "react";
-import { unlockCaseStudy, type UnlockState } from "./lockActions";
-
-const EMAIL = "saiakula620@gmail.com";
+import { EMAIL, MAILTO } from "@/data/site";
+import { unlockCaseStudy, type UnlockState } from "@/lib/caseLockActions";
 
 /** Shown instead of a locked case study until the visitor enters the password. */
 export default function PasswordGate({ slug, title }: { slug: string; title: string }) {
@@ -33,7 +32,7 @@ export default function PasswordGate({ slug, title }: { slug: string; title: str
         </p>
         <p className="mt-3 text-[15px] leading-relaxed text-ink/70">
           Need access? Email me at{" "}
-          <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(`Access to the ${title} case study`)}`} className="font-semibold text-accent underline underline-offset-2">
+          <a href={`${MAILTO}?subject=${encodeURIComponent(`Access to the ${title} case study`)}`} className="font-semibold text-accent underline underline-offset-2">
             {EMAIL}
           </a>{" "}
           and I&rsquo;ll share the password.

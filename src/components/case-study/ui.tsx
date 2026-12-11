@@ -1,8 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { isLockedHref } from "@/data/projects";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { MAILTO } from "@/data/site";
 import { motion, useReducedMotion } from "motion/react";
 
 /*
@@ -54,22 +56,8 @@ export function Section({ children, id, className = "" }: { children: ReactNode;
   );
 }
 
-/** full-bleed plain black band */
-export function DarkBand({ children, className = "" }: { children: ReactNode; className?: string }) {
-  return <div className={`bg-ink text-paper ${className}`}>{children}</div>;
-}
-
-/** tinted 8px panel that holds visuals */
-export function Panel({ children, tone = "#eef3fb", className = "" }: { children: ReactNode; tone?: string; className?: string }) {
-  return (
-    <div className={`relative overflow-hidden rounded-lg p-4 sm:p-8 ${className}`} style={{ background: tone }}>
-      {children}
-    </div>
-  );
-}
-
-/** desktop screen inside a light browser frame */
-export function Browser({ src, w, h, alt, className = "", priority = false }: { src: string; w: number; h: number; alt: string; className?: string; priority?: boolean }) {
+/** desktop screen inside a light browser frame; `preload` for the hero shot at the top of a case study */
+export function Browser({ src, w, h, alt, className = "", preload = false }: { src: string; w: number; h: number; alt: string; className?: string; preload?: boolean }) {
   return (
     <div className={`overflow-hidden rounded-lg border border-ink/10 bg-white shadow-[0_24px_50px_-28px_rgba(20,20,20,0.4)] ${className}`}>
       <div className="flex items-center gap-1.5 border-b border-ink/10 bg-[#f1efeb] px-3 py-1.5 sm:py-2">
@@ -77,7 +65,7 @@ export function Browser({ src, w, h, alt, className = "", priority = false }: { 
         <span className="size-2 rounded-full bg-[#febc2e]" />
         <span className="size-2 rounded-full bg-[#28c840]" />
       </div>
-      <Image src={src} alt={alt} width={w} height={h} priority={priority} sizes="(min-width: 1180px) 1100px, 94vw" className="h-auto w-full" />
+      <Image src={src} alt={alt} width={w} height={h} preload={preload} sizes="(min-width: 1180px) 1100px, 94vw" className="h-auto w-full" />
     </div>
   );
 }
@@ -134,7 +122,7 @@ export function CaseHeader({ back = { href: "/work", label: "All work" } }: { ba
         <Link href="/" className="font-display text-xl tracking-wide text-accent uppercase sm:text-2xl" aria-label="Akula Sai, home">
           Akula<span className="text-ink">.</span>Sai
         </Link>
-        <a href="mailto:saiakula620@gmail.com" className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform hover:scale-105">
+        <a href={MAILTO} className="rounded-lg bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform hover:scale-105">
           Let&rsquo;s talk
         </a>
       </div>
@@ -200,7 +188,7 @@ export function Tile({ tone, children, className = "", caption }: { tone: string
 }
 
 /** "More work": a slow, endless strip of every other project (pauses on hover) */
-export function MoreWorks({ items }: { items: { name: string; meta: string; img: string; w: number; h: number; tone: string; href: string }[] }) {
+export function MoreWorks({ items }: { items: { name: string; meta: string; img: string; w: number; h: number; tone: string; href: string; top?: string }[] }) {
   const loop = [...items, ...items]; // two copies so the strip can wrap seamlessly
   return (
     <section className="overflow-hidden py-10 sm:py-20">
@@ -210,9 +198,29 @@ export function MoreWorks({ items }: { items: { name: string; meta: string; img:
       <div className="group mt-6 sm:mt-12">
         <div className="flex w-max animate-marquee [animation-duration:40s] group-hover:[animation-play-state:paused]">
           {loop.map((it, i) => (
-            <Link key={`${it.name}-${i}`} href={it.href} aria-hidden={i >= items.length} tabIndex={i >= items.length ? -1 : undefined} className="group/card block w-[260px] shrink-0 pt-1 pr-4 pb-2 sm:w-[368px] sm:pr-6">
-              <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-3xl border-2 border-ink px-5 pt-6 shadow-[6px_6px_0_var(--color-ink)] transition-[translate,box-shadow] duration-300 group-hover/card:-translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:shadow-[9px_9px_0_var(--color-ink)]" style={{ background: it.tone }}>
-                <Image src={it.img} alt="" width={it.w} height={it.h} sizes="340px" className="h-auto w-full transition-transform duration-700 ease-out group-hover/card:-translate-y-2" />
+            <Link key={`${it.name}-${i}`} href={it.href} aria-hidden={i >= items.length} aria-label={i < items.length && isLockedHref(it.href) ? `${it.name} (password protected)` : undefined} tabIndex={i >= items.length ? -1 : undefined} className="group/card block w-[260px] shrink-0 pt-1 pr-4 pb-2 sm:w-[368px] sm:pr-6">
+              <div className={`relative flex aspect-[4/3] items-end justify-center overflow-hidden rounded-3xl border-2 border-ink shadow-[6px_6px_0_var(--color-ink)] transition-[translate,box-shadow] duration-300 group-hover/card:-translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:shadow-[9px_9px_0_var(--color-ink)] ${it.top ? "" : "px-5 pt-6"}`}
+                style={it.top ? { backgroundColor: it.tone, backgroundImage: `url(${it.top})`, backgroundSize: "100% 100%" } : { background: it.tone }}
+              >
+                <Image
+                  src={it.img}
+                  alt=""
+                  width={it.w}
+                  height={it.h}
+                  sizes="340px"
+                  className={`h-auto w-full transition-transform duration-700 ease-out ${isLockedHref(it.href) ? "scale-105 blur-md" : "group-hover/card:-translate-y-2"}`}
+                />
+                {isLockedHref(it.href) && (
+                  <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-white/30">
+                    <span className="grid size-12 place-items-center rounded-full bg-ink text-paper shadow-lg transition-transform duration-300 group-hover/card:scale-110 sm:size-14">
+                      <svg viewBox="0 0 24 24" className="size-5 sm:size-6" aria-hidden>
+                        <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" />
+                        <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                    <span className="rounded-full bg-ink px-3 py-1 text-xs font-medium text-paper sm:text-sm">Password protected</span>
+                  </span>
+                )}
               </div>
               <p className="mt-4 text-base font-bold transition-colors group-hover/card:text-accent sm:text-lg">{it.name}</p>
               <p className="text-sm font-medium text-ink/55">{it.meta}</p>

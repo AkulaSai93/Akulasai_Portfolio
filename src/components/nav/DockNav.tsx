@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion, useReducedMotion, useSpring } from "motion/react";
 import { usePathname } from "next/navigation";
+import { MAILTO, SOCIAL } from "@/data/site";
 
 /**
  * Floating bottom dock with a little buddy living on top of it.
@@ -31,7 +32,7 @@ const SOCIALS: Item[] = [
   {
     key: "linkedin",
     tip: "Connect on LinkedIn",
-    href: "https://www.linkedin.com/in/akula-sai-31b303275/",
+    href: SOCIAL.linkedin,
     external: true,
     icon: (
       <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6V21h-4V9.75Z" />
@@ -40,7 +41,7 @@ const SOCIALS: Item[] = [
   {
     key: "instagram",
     tip: "Follow on Instagram",
-    href: "https://www.instagram.com/its_sj93/",
+    href: SOCIAL.instagram,
     external: true,
     icon: (
       <path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm4.9-8.95a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM12 3c-2.44 0-2.75.01-3.71.05-3.27.15-5.09 1.97-5.24 5.24C3.01 9.25 3 9.56 3 12s.01 2.75.05 3.71c.15 3.27 1.97 5.09 5.24 5.24.96.04 1.27.05 3.71.05s2.75-.01 3.71-.05c3.26-.15 5.09-1.97 5.24-5.24.04-.96.05-1.27.05-3.71s-.01-2.75-.05-3.71c-.15-3.26-1.97-5.09-5.24-5.24C14.75 3.01 14.44 3 12 3Zm0 1.62c2.4 0 2.69.01 3.64.05 2.44.11 3.58 1.27 3.69 3.69.04.95.05 1.24.05 3.64s-.01 2.69-.05 3.64c-.11 2.42-1.25 3.58-3.69 3.69-.95.04-1.23.05-3.64.05s-2.69-.01-3.64-.05c-2.45-.11-3.58-1.28-3.69-3.69-.04-.95-.05-1.24-.05-3.64s.01-2.69.05-3.64c.11-2.42 1.25-3.58 3.69-3.69.95-.04 1.24-.05 3.64-.05Z" />
@@ -49,14 +50,14 @@ const SOCIALS: Item[] = [
   {
     key: "email",
     tip: "Drop me an email",
-    href: "mailto:saiakula620@gmail.com",
+    href: MAILTO,
     icon: (
       <path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm2 .9v9.6h14V7.4l-6.38 4.79a1 1 0 0 1-1.2 0L5 7.4Zm1.67-.4L12 11l5.33-4H6.67Z" />
     ),
   },
 ];
 
-const CTA: Item = { key: "talk", label: "Let’s talk", tip: "Let’s build something", href: "mailto:saiakula620@gmail.com" };
+const CTA: Item = { key: "talk", label: "Let’s talk", tip: "Let’s build something", href: MAILTO };
 const GREETING = "Hi, I’m Sai’s buddy. Welcome!";
 
 /** buddy body: a soft dome that sinks into the dock so there's no seam */

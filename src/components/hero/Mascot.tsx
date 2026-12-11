@@ -87,7 +87,7 @@ export default function Mascot({ className = "" }: { className?: string }) {
               alt=""
               width={556}
               height={1186}
-              priority
+              preload
               draggable={false}
               className="h-full w-auto"
             />

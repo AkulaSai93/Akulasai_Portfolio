@@ -18,7 +18,7 @@ import {
   TextBlock,
   Tile,
 } from "@/components/case-study/ui";
-import { otherWork } from "@/components/case-study/projects";
+import { otherWork } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "ProjectBuilder Pro, AI learning platform — Akula Sai",
@@ -68,7 +68,7 @@ function ProjectBuilderProCaseStudy() {
           }
         >
           <Reveal className="relative mx-auto max-w-[min(820px,(100dvh-470px)*1.5)]">
-            <Browser src={`${IMG}/website-hero.webp`} w={1440} h={800} alt="ProjectBuilder Pro landing page" priority />
+            <Browser src={`${IMG}/website-hero.webp`} w={1440} h={800} alt="ProjectBuilder Pro landing page" preload />
           </Reveal>
         </CaseHero>
 
