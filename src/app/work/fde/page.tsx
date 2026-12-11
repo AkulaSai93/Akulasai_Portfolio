@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Locked from "@/components/case-study/Locked";
 import Image from "next/image";
 import Footer from "@/components/footer/Footer";
 import {
@@ -59,7 +61,7 @@ function Float({ src, w, h, alt, className }: { src: string; w: number; h: numbe
   );
 }
 
-export default function FdeCaseStudy() {
+function FdeCaseStudy() {
   return (
     <>
       <CaseHeader />
@@ -249,5 +251,16 @@ export default function FdeCaseStudy() {
       </main>
       <Footer />
     </>
+  );
+}
+
+/** Password-protected: the case study only renders once the visitor has unlocked it. */
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <Locked slug="fde" title="FDE Program">
+        <FdeCaseStudy />
+      </Locked>
+    </Suspense>
   );
 }

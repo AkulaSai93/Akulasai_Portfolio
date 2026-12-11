@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Locked from "@/components/case-study/Locked";
 import Footer from "@/components/footer/Footer";
 import {
   Browser,
@@ -45,7 +47,7 @@ const bets = [
   { tone: T.mint, n: "03", t: "Proof at the end", d: "AI engineering review, GitHub workflow and a certificate turn work into a portfolio." },
 ];
 
-export default function ProjectBuilderProCaseStudy() {
+function ProjectBuilderProCaseStudy() {
   return (
     <>
       <CaseHeader />
@@ -194,5 +196,16 @@ export default function ProjectBuilderProCaseStudy() {
       </main>
       <Footer />
     </>
+  );
+}
+
+/** Password-protected: the case study only renders once the visitor has unlocked it. */
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <Locked slug="projectbuilder-pro" title="ProjectBuilder Pro">
+        <ProjectBuilderProCaseStudy />
+      </Locked>
+    </Suspense>
   );
 }

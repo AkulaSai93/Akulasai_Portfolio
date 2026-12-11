@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "motion/react";
 import SplitHeading from "@/components/common/SplitHeading";
+import { isLockedHref } from "@/components/case-study/projects";
 
 /*
  * "Work that shipped": cards in a 3-column grid (Figma node 240:703).
@@ -38,12 +39,35 @@ const gradient = (base: string, a: string, b: string, c: string) =>
 
 const projects: Project[] = [
   {
+    category: ["EdTech Platform", "Website Design"],
+    title: "upGrad School of Technology",
+    soon: { bg: gradient("#fbe9e9", "#ff7a7a", "#ffd0d0", "#d9000faa") },
+    desc: "Crafted a modern, conversion-focused website that showcases engineering programs, student success, and career opportunities through an intuitive user experience.",
+    accent: "#d9000f",
+  },
+  {
     href: "/work/erp24k",
     category: ["Enterprise Software", "ERP Application"],
     title: "ERP24K Jewellery ERP",
     desc: "Designed a comprehensive ERP application that helps jewellery retailers manage inventory, billing, sales, customer relationships, accounting, and day-to-day operations from a single platform.",
     accent: "#009ef7",
     art: { top: "/projects/thumbs/erp24k-top.webp", strip: "/projects/thumbs/erp24k-art.webp", w: 1200, h: 830 },
+  },
+  {
+    href: "/work/catalyst",
+    category: ["EdTech", "Website + Engagement"],
+    title: "uGSOT Catalyst",
+    desc: "Designed the end-to-end website and engagement for upGrad's 2-year tech accelerator that students take alongside college, from the first scroll to the first live session.",
+    accent: "#d71920",
+    art: { top: "/projects/thumbs/catalyst-top.webp", strip: "/projects/thumbs/catalyst-art.webp", w: 1200, h: 825 },
+  },
+  {
+    href: "/work/aimerz",
+    category: ["EdTech Platform", "Website Design"],
+    title: "India's First Job-Focused Learning Platform",
+    desc: "Designed a modern website that showcases job-focused learning programs, career acceleration, and industry partnerships through an engaging and conversion-driven digital experience.",
+    accent: "#c79a00",
+    art: { top: "/projects/thumbs/aimerz-top-v2.webp", strip: "/projects/thumbs/aimerz-art-v2.webp", w: 1200, h: 830 },
   },
   {
     href: "/work/capstone",
@@ -78,29 +102,6 @@ const projects: Project[] = [
     art: { top: "/projects/thumbs/citrus-top-v2.webp", strip: "/projects/thumbs/citrus-art-v2.webp", w: 1200, h: 835 },
   },
   {
-    href: "/work/aimerz",
-    category: ["EdTech Platform", "Website Design"],
-    title: "India's First Job-Focused Learning Platform",
-    desc: "Designed a modern website that showcases job-focused learning programs, career acceleration, and industry partnerships through an engaging and conversion-driven digital experience.",
-    accent: "#c79a00",
-    art: { top: "/projects/thumbs/aimerz-top-v2.webp", strip: "/projects/thumbs/aimerz-art-v2.webp", w: 1200, h: 830 },
-  },
-  {
-    href: "/work/catalyst",
-    category: ["EdTech", "Website + Engagement"],
-    title: "uGSOT Catalyst",
-    desc: "Designed the end-to-end website and engagement for upGrad's 2-year tech accelerator that students take alongside college, from the first scroll to the first live session.",
-    accent: "#d71920",
-    art: { top: "/projects/thumbs/catalyst-top.webp", strip: "/projects/thumbs/catalyst-art.webp", w: 1200, h: 825 },
-  },
-  {
-    category: ["EdTech Platform", "Website Design"],
-    title: "upGrad School of Technology",
-    soon: { bg: gradient("#fbe9e9", "#ff7a7a", "#ffd0d0", "#d9000faa") },
-    desc: "Crafted a modern, conversion-focused website that showcases engineering programs, student success, and career opportunities through an intuitive user experience.",
-    accent: "#d9000f",
-  },
-  {
     href: "/work/getikk",
     category: ["SaaS Platform", "WhatsApp Automation"],
     title: "WhatsApp Business Automation",
@@ -130,6 +131,7 @@ function CardText({ p }: { p: Project }) {
 
 function ProjectCard({ project: p, index }: { project: Project; index: number }) {
   const reduce = useReducedMotion();
+  const locked = isLockedHref(p.href);
 
   return (
     <motion.article
@@ -140,7 +142,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
       viewport={{ once: true, margin: "-12% 0px" }}
       transition={{ duration: 1.1, ease: REVEAL, delay: (index % 3) * 0.1 }}
     >
-      {p.href && (
+      {p.href && !isLockedHref(p.href) && (
         <span className="absolute top-[max(14px,4cqw)] right-[max(14px,4cqw)] z-30 flex items-center gap-1.5 rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-paper opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:text-sm">
           View case study
           <svg viewBox="0 0 16 16" className="size-3" aria-hidden>
@@ -149,6 +151,26 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
         </span>
       )}
 
+      {locked && (
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-[max(12px,3.5cqw)] bg-white/50 p-[max(20px,7cqw)] text-center">
+          <span className="grid size-14 place-items-center rounded-full bg-ink text-paper shadow-lg transition-transform duration-300 group-hover:scale-110 sm:size-16">
+            <svg viewBox="0 0 24 24" className="size-6 sm:size-7" aria-hidden>
+              <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="currentColor" />
+              <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+          </span>
+          <p className="flex items-center gap-[max(8px,2.5cqw)] text-[max(13px,3.4cqw)] whitespace-nowrap text-ink/80">
+            <span>{p.category[0]}</span>
+            <span aria-hidden className="size-[0.3em] rounded-full" style={{ background: p.accent }} />
+            <span>{p.category[1]}</span>
+          </p>
+          <h3 className="text-[max(20px,5.6cqw)] leading-[1.15] font-bold tracking-[-0.01em]">{p.title}</h3>
+          <p className="max-w-[88%] text-[max(13px,3.2cqw)] leading-[1.45] text-ink/75">{p.desc}</p>
+          <span className="mt-[max(4px,1cqw)] rounded-full bg-ink px-3 py-1.5 text-xs font-medium text-paper sm:text-sm">Password protected</span>
+        </div>
+      )}
+
+      <div aria-hidden={locked || undefined} className={locked ? "pointer-events-none flex h-full w-full flex-1 scale-105 flex-col blur-lg select-none" : "contents"}>
       {p.art ? (
         <>
           {/* text area: the artwork's own top gradient, stretched to fit the text */}
@@ -163,7 +185,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
               width={p.art.w}
               height={p.art.h}
               sizes="(min-width: 1024px) 32vw, (min-width: 640px) 48vw, 94vw"
-              className="block h-auto w-full origin-bottom transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              className={`block h-auto w-full origin-bottom transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`}
             />
           </div>
         </>
@@ -181,6 +203,7 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
           )}
         </>
       )}
+      </div>
     </motion.article>
   );
 }
@@ -198,7 +221,7 @@ export default function SelectedWorks() {
       <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {projects.map((p, i) =>
           p.href ? (
-            <Link key={p.title} href={p.href} aria-label={`${p.title} case study`} className="block rounded-[12px]">
+            <Link key={p.title} href={p.href} aria-label={`${p.title} case study${isLockedHref(p.href) ? " (password protected)" : ""}`} className="block rounded-[12px]">
               <ProjectCard project={p} index={i} />
             </Link>
           ) : (

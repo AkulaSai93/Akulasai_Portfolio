@@ -12,7 +12,7 @@ import {
 import PhotoFeature from "./PhotoFeature";
 
 const STATEMENT =
-  "I turn complex problems into intuitive digital experiences people love to use. As a Product Designer across SaaS, EdTech, enterprise and mobile, I own the whole design process, then use AI tools and frontend skills to turn concepts into working prototypes, bridging design and development without compromising the experience.";
+  "From taking products from problem statement to coded prototype in under 48 hours, to designing across SaaS, EdTech, enterprise and mobile, I turn complex problems into intuitive experiences people love. As a Product Designer, I own the whole process, using AI tools and frontend code to bridge design and development without compromising the experience.";
 
 const experience = [
   {
@@ -49,10 +49,10 @@ const LEAD_CHARS = 14; // length of the orange band that leads the fill
 
 // key phrases that finish in the brand colour instead of black
 const HIGHLIGHTS = [
+  "problem statement to coded prototype in under 48 hours",
   "Product Designer",
-  "AI tools",
-  "frontend skills",
-  "working prototypes",
+  "own the whole process",
+  "AI tools and frontend code",
 ];
 
 /** Indexes of the words (in STATEMENT.split(" ")) that belong to a highlight phrase. */

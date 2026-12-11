@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
+import Locked from "@/components/case-study/Locked";
 import Image from "next/image";
 import Footer from "@/components/footer/Footer";
 import {
@@ -45,7 +47,7 @@ const bets = [
   { tone: T.mint, n: "03", t: "One admin pattern", d: "Stats, table, filters and a modal. Learn one module and you know all 13." },
 ];
 
-export default function CapstoneCaseStudy() {
+function CapstoneCaseStudy() {
   return (
     <>
       <CaseHeader />
@@ -218,5 +220,16 @@ export default function CapstoneCaseStudy() {
       </main>
       <Footer />
     </>
+  );
+}
+
+/** Password-protected: the case study only renders once the visitor has unlocked it. */
+export default function Page() {
+  return (
+    <Suspense fallback={null}>
+      <Locked slug="capstone" title="Capstone Flight Booking">
+        <CapstoneCaseStudy />
+      </Locked>
+    </Suspense>
   );
 }
