@@ -210,11 +210,11 @@ export function MoreWorks({ items }: { items: { name: string; meta: string; img:
       <div className="group mt-6 sm:mt-12">
         <div className="flex w-max animate-marquee [animation-duration:40s] group-hover:[animation-play-state:paused]">
           {loop.map((it, i) => (
-            <Link key={`${it.name}-${i}`} href={it.href} aria-hidden={i >= items.length} tabIndex={i >= items.length ? -1 : undefined} className="group/card block w-[252px] shrink-0 pr-3 sm:w-[356px] sm:pr-4">
-              <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-lg px-5 pt-6" style={{ background: it.tone }}>
+            <Link key={`${it.name}-${i}`} href={it.href} aria-hidden={i >= items.length} tabIndex={i >= items.length ? -1 : undefined} className="group/card block w-[260px] shrink-0 pt-1 pr-4 pb-2 sm:w-[368px] sm:pr-6">
+              <div className="flex aspect-[4/3] items-end justify-center overflow-hidden rounded-3xl border-2 border-ink px-5 pt-6 shadow-[6px_6px_0_var(--color-ink)] transition-[translate,box-shadow] duration-300 group-hover/card:-translate-x-0.5 group-hover/card:-translate-y-0.5 group-hover/card:shadow-[9px_9px_0_var(--color-ink)]" style={{ background: it.tone }}>
                 <Image src={it.img} alt="" width={it.w} height={it.h} sizes="340px" className="h-auto w-full transition-transform duration-700 ease-out group-hover/card:-translate-y-2" />
               </div>
-              <p className="mt-3 text-base font-bold transition-colors group-hover/card:text-accent sm:text-lg">{it.name}</p>
+              <p className="mt-4 text-base font-bold transition-colors group-hover/card:text-accent sm:text-lg">{it.name}</p>
               <p className="text-sm font-medium text-ink/55">{it.meta}</p>
             </Link>
           ))}

@@ -135,10 +135,11 @@ function ProjectCard({ project: p, index }: { project: Project; index: number })
 
   return (
     <motion.article
-      className={`group @container relative h-full w-full overflow-hidden rounded-[12px] text-ink ${p.art ? "flex flex-col" : "aspect-[472/690] sm:aspect-[472/640] lg:aspect-[472/590]"}`}
+      className={`group @container relative h-full w-full overflow-hidden rounded-3xl border-2 border-ink text-ink shadow-[6px_6px_0_var(--color-ink)] transition-[translate,box-shadow] duration-300 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[9px_9px_0_var(--color-ink)] ${p.art ? "flex flex-col" : "aspect-[472/690] sm:aspect-[472/640] lg:aspect-[472/590]"}`}
       style={p.soon ? { background: p.soon.bg } : undefined}
+      // ends a little outside the card so the hard shadow isn't clipped
       initial={reduce ? false : { clipPath: "inset(30% 30% 30% 30% round 36px)", opacity: 0.4 }}
-      whileInView={{ clipPath: "inset(0% 0% 0% 0% round 12px)", opacity: 1 }}
+      whileInView={{ clipPath: "inset(-14px -14px -14px -14px round 38px)", opacity: 1 }}
       viewport={{ once: true, margin: "-12% 0px" }}
       transition={{ duration: 1.1, ease: REVEAL, delay: (index % 3) * 0.1 }}
     >
@@ -221,7 +222,7 @@ export default function SelectedWorks() {
       <div className="mt-12 grid grid-cols-1 gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         {projects.map((p, i) =>
           p.href ? (
-            <Link key={p.title} href={p.href} aria-label={`${p.title} case study${isLockedHref(p.href) ? " (password protected)" : ""}`} className="block rounded-[12px]">
+            <Link key={p.title} href={p.href} aria-label={`${p.title} case study${isLockedHref(p.href) ? " (password protected)" : ""}`} className="block rounded-3xl">
               <ProjectCard project={p} index={i} />
             </Link>
           ) : (

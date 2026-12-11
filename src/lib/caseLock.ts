@@ -16,7 +16,7 @@ export const isLockedSlug = (slug: string) => LOCKED_SLUGS.includes(slug);
 /** Token stored in the cookie: a hash of the password and the case study, so changing the password locks everyone out again. */
 export function unlockToken(slug: string): string {
   const pw = casePassword();
-  return createHash("sha256").update(`akula-sai-case-study-v3:${slug}:${pw}`).digest("hex");
+  return createHash("sha256").update(`akula-sai-case-study-v4:${slug}:${pw}`).digest("hex");
 }
 
 export async function isUnlocked(slug: string) {

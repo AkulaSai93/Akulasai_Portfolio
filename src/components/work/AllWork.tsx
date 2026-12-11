@@ -25,13 +25,13 @@ export default function AllWork() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${p.name}, live website`}
-            className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+            className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
             initial={reduce ? false : { opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-10% 0px" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: i * 0.06 }}
           >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-lg" style={{ background: p.tone }}>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border-2 border-ink shadow-[6px_6px_0_var(--color-ink)] transition-[translate,box-shadow] duration-300 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5 group-hover:shadow-[9px_9px_0_var(--color-ink)]" style={{ background: p.tone }}>
               {/* Mac-style browser window, like the Capstone card */}
               <div className="absolute inset-x-[8%] top-[13%] -rotate-2 overflow-hidden rounded-lg bg-white shadow-[0_0_0_1px_rgba(20,20,20,0.06),0_24px_44px_-20px_rgba(20,20,20,0.45)] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[3%] group-hover:-rotate-1">
                 <div className="flex h-[max(14px,4.2%)] items-center gap-[5px] border-b border-ink/10 bg-[#f3f3f1] px-[10px] py-[5px]">
@@ -55,7 +55,7 @@ export default function AllWork() {
                 </svg>
               </span>
             </div>
-            <h3 className="mt-3 px-0.5 text-[17px] leading-snug font-bold text-ink transition-colors group-hover:text-accent sm:text-lg">{p.name}</h3>
+            <h3 className="mt-4 px-0.5 text-[17px] leading-snug font-bold text-ink transition-colors group-hover:text-accent sm:text-lg">{p.name}</h3>
             <p className="mt-0.5 px-0.5 text-[14px] text-ink/55">{p.meta}</p>
           </motion.a>
         ))}
